@@ -6,7 +6,6 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
 <script src="firebase-config.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-</head><body>
 <title>Master Task Suite</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -83,6 +82,23 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .menu button{display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;border:0;background:none;border-radius:6px;text-align:left;font-size:13px}
 .menu button:hover{background:var(--surface-2)}
 .menu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+.menu-ver{margin:4px 10px 2px;font-size:10.5px;color:var(--faint)}
+.regsel{max-width:220px;font-weight:600}
+.role-chip{display:inline-block;font:700 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+.mic-btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:600;display:inline-flex;gap:4px;align-items:center;color:var(--accent)}
+.mic-btn.on{background:var(--danger);border-color:var(--danger);color:#fff;animation:pulse 1.2s infinite}
+.field .lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.voice-big{width:84px;height:84px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin:4px auto}
+.voice-big svg.i{width:34px;height:34px}
+.voice-big.on{background:var(--danger);animation:pulse 1.2s infinite}
+.vparse{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:12.5px}
+.vparse span{color:var(--muted);font-weight:600}
+.setup-nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.setup-nav button{border:0;background:none;padding:6px 10px;border-radius:6px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.setup-nav button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+.setup-sec{display:flex;flex-direction:column;gap:12px}
+.act-row{cursor:pointer}
+.act-row:hover{border-color:var(--accent)}
 .menu small{display:block;padding:6px 10px 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700}
 
 main{padding:16px;padding-block:16px 40px;max-width:1500px;margin:0 auto}
@@ -157,9 +173,9 @@ table.grid{width:100%;border-collapse:collapse;font-size:13px}
 .cell-sel:hover,.cell-in:hover{border-color:var(--line-strong)}
 .stack{display:flex;flex-direction:column;gap:4px}
 .pill{font-weight:700;font-size:11.5px}
-.p-IMP{background:var(--danger-soft);color:var(--danger)}
-.p-Pri{background:var(--warn-soft);color:var(--warn)}
-.p-Pending,.p-Routine{background:var(--surface-2);color:var(--muted)}
+.p-hi{background:var(--danger-soft);color:var(--danger)}
+.p-mid{background:var(--warn-soft);color:var(--warn)}
+.p-low{background:var(--surface-2);color:var(--muted)}
 .s-Completed{background:var(--ok-soft);color:var(--ok)}
 .s-In.Progress,.s-InProgress{background:var(--accent-soft);color:var(--accent)}
 .a-Assigned{background:var(--ok-soft);color:var(--ok)}
@@ -217,6 +233,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:13px}
 .bk-files{display:flex;flex-direction:column;gap:6px;padding:4px 0}
 .bk-files .num{font-size:12.5px;overflow-wrap:anywhere}
 .bk-folder .hint b{color:var(--ink)}
+.ct-row{flex-wrap:wrap}
 .ct-row .ct-tpl{white-space:nowrap;font-size:12px}
 .stat.today .v{color:var(--today)} .stat.snz .v{color:var(--snz)} .stat.arc .v{color:var(--muted)}
 .rowacts{display:flex;gap:2px;justify-content:flex-end}
@@ -245,7 +262,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:13px}
 .hint{font-size:12px;color:var(--muted);margin:0}
 .list{display:flex;flex-direction:column;gap:6px}
 .li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
-.li input[type=text],.li input[type=tel]{flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface)}
+.li input[type=text],.li input[type=tel],.li input[type=email]{flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface)}
 .li .tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row > input{flex:1;min-width:140px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface-2)}
@@ -319,6 +336,7 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -349,39 +367,48 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
 </svg>
 
 <header class="bar">
   <div class="bar-in">
     <div class="brand">
-      <div class="mark" aria-hidden="true">HQ</div>
+      <div class="mark" aria-hidden="true" id="brandBadge">HQ</div>
       <div>
-        <h1>Master Task Suite</h1>
-        <p>Staff task register</p>
+        <h1 id="brandName">Master Task Suite</h1>
+        <p id="brandSub">Task register</p>
       </div>
     </div>
+    <select class="sel regsel" id="regSel" aria-label="Register" hidden></select>
     <span class="sync" id="syncChip" data-s="local" title="Where your tasks are saved"><span class="dot"></span><span id="syncText">This device only</span></span>
     <div class="actions">
+      <button class="btn" id="btnVoice" title="Quick task by voice" hidden><svg class="i"><use href="#i-mic"/></svg><span class="lbl-hide">Voice</span></button>
       <button class="btn" id="btnImport"><svg class="i"><use href="#i-upload"/></svg><span class="lbl-hide">Import Word</span></button>
       <button class="btn" id="btnExport"><svg class="i"><use href="#i-file"/></svg><span class="lbl-hide">Export Word</span></button>
       <div class="menu-wrap">
         <button class="btn icon" id="btnMenu" aria-haspopup="true" aria-expanded="false" title="More"><svg class="i"><use href="#i-more"/></svg></button>
         <div class="menu" id="menu" hidden>
           <small>Register</small>
-          <button data-act="columns"><svg class="i"><use href="#i-cols"/></svg>Columns</button>
-          <button data-act="categories"><svg class="i"><use href="#i-folder"/></svg>Categories</button>
-          <button data-act="contacts"><svg class="i"><use href="#i-users"/></svg>Assignee contacts</button>
-          <button data-act="templates"><svg class="i"><use href="#i-msg"/></svg>WhatsApp templates</button>
-          <button data-act="renumber"><svg class="i"><use href="#i-hash"/></svg>Renumber this tab</button>
+          <button data-act="setup" data-need="setup"><svg class="i"><use href="#i-gear"/></svg>Setup</button>
+          <button data-act="registers" data-need="firebase"><svg class="i"><use href="#i-users"/></svg>Registers &amp; members</button>
+          <button data-act="activity"><svg class="i"><use href="#i-clock"/></svg>Activity log</button>
+          <button data-act="columns" data-need="setup"><svg class="i"><use href="#i-cols"/></svg>Columns</button>
+          <button data-act="categories" data-need="setup"><svg class="i"><use href="#i-folder"/></svg>Categories</button>
+          <button data-act="contacts" data-need="setup"><svg class="i"><use href="#i-users"/></svg>Assignee contacts</button>
+          <button data-act="templates" data-need="setup"><svg class="i"><use href="#i-msg"/></svg>Message templates</button>
+          <button data-act="renumber" data-need="edit"><svg class="i"><use href="#i-hash"/></svg>Renumber this tab</button>
           <hr>
           <small>Output</small>
-          <button data-act="exportfmt"><svg class="i"><use href="#i-gear"/></svg>Word export format</button>
+          <button data-act="exportfmt" data-need="setup"><svg class="i"><use href="#i-gear"/></svg>Word export format</button>
           <button data-act="calendar"><svg class="i"><use href="#i-cal"/></svg>Calendar reminders</button>
           <hr>
           <small>Data</small>
           <button data-act="sync"><svg class="i"><use href="#i-db"/></svg>Sync &amp; backup</button>
           <button data-act="theme"><svg class="i"><use href="#i-moon"/></svg>Switch light / dark</button>
+          <button data-act="guide"><svg class="i"><use href="#i-file"/></svg>User guide</button>
+          <p class="menu-ver" id="menuVer"></p>
         </div>
       </div>
       <button class="btn primary" id="btnAdd"><svg class="i"><use href="#i-plus"/></svg>Add task</button>
@@ -456,13 +483,25 @@ window.addEventListener('error',function(e){try{var d=document.createElement('di
 (function(){
 'use strict';
 /* ================= Constants ================= */
-const SCHEMA=10;
+const SCHEMA=11;
+const APP_VERSION='v11';
 const DOCX_URL='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';
 const MAMMOTH_URL='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
-const PRIORITIES=['IMP','Pri','Pending','Routine'];
-const PRIO_RANK={IMP:0,Pri:1,Pending:2,Routine:3};
-const PRIO_LONG={IMP:'IMP (Important)',Pri:'Pri (Priority)',Pending:'Pending',Routine:'Routine'};
-const STATUSES=['To Do','In Progress','Completed'];
+// Priorities and work statuses are editable in Setup. The stored status 'Completed' is fixed internally
+// (it decides Active vs Completed); only its display label can change.
+const DONE='Completed';
+const DEFAULT_PRIORITIES=[{code:'IMP',label:'Important'},{code:'Pri',label:'Priority'},{code:'Pending',label:'Pending'},{code:'Routine',label:'Routine'}];
+const DEFAULT_OPEN_STATUSES=['To Do','In Progress'];
+function prioList(){return (settings.priorities&&settings.priorities.length)?settings.priorities:DEFAULT_PRIORITIES;}
+function prioCodes(){return prioList().map(p=>p.code);}
+function prioRank(c){const i=prioCodes().indexOf(c);return i<0?99:i;}
+function prioLong(c){const p=prioList().find(x=>x.code===c);return p?(p.label&&p.label!==p.code?p.code+' ('+p.label+')':p.code):(c||'');}
+function prioClass(c){const i=prioRank(c);return i===0?'p-hi':i===1?'p-mid':'p-low';}
+function openStatuses(){return (settings.statuses&&settings.statuses.length)?settings.statuses:DEFAULT_OPEN_STATUSES;}
+function allStatuses(){return openStatuses().concat([DONE]);}
+function statusText(s){return s===DONE?(settings.doneLabel||DONE):s;}
+function statusOptions(cur,snoozed){return allStatuses().concat(cur&&!allStatuses().includes(cur)?[cur]:[]).map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v===DONE&&snoozed?statusText(v)+' (un-snooze)':statusText(v))}</option>`).join('');}
+function prioOptions(cur){return prioCodes().concat(cur&&!prioCodes().includes(cur)?[cur]:[]).map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('');}
 // Lifecycle stages. Trash is a separate flag (deleted:true) so a restored task returns to the stage it came from.
 const STAGES=['active','completed','snoozed','archived'];
 const STAGE_LABEL={active:'Active',completed:'Completed',snoozed:'Snoozed',archived:'Archived'};
@@ -481,7 +520,9 @@ const DEFAULT_COLUMNS=[
   {id:'remarks',label:'Remarks',visible:true,default:true},
   {id:'created',label:'Entered',visible:false,default:true}
 ];
-const DEFAULT_CATEGORIES=['Comd Dir','AQ Br','APEls','Adm','Misc','Own','Review'];
+// Generic starter categories for new registers. Existing registers keep the categories they already saved.
+const DEFAULT_CATEGORIES=['Admin','Finance','HR','Operations','Projects','Meetings','Follow-up','Personal','Review'];
+const FALLBACK_CAT='Review';
 // Fields available to Word export
 const FIELD_DEFS={
   ser:{label:'Ser'}, cat:{label:'Cat'}, subj:{label:'Subj'}, comments:{label:'Gist/ Staff Comments'},
@@ -496,10 +537,10 @@ function lsSet(k,v){try{LS&&LS.setItem(k,JSON.stringify(v));}catch(e){}}
 const WA_TYPES={assign:'Task assignment',followup:'Follow-up',overdue:'Overdue reminder',completion:'Completion update'};
 const WA_ITEM_DEFAULT='{n} *{subj}*\nDetails: {comments}\nTarget Date: {targetDate} {targetTime}\nAction/Status: {action}\nRemarks: {remarks}';
 function defaultWaTemplates(){return{
-  assign:{intro:'Dear {name},\nPlease take necessary action on the following task(s):',item:WA_ITEM_DEFAULT,closing:'Please confirm once done.\n\nRegards,\n{signature}'},
-  followup:{intro:'Dear {name},\nFollowing up on the task(s) below. Please share the latest progress:',item:WA_ITEM_DEFAULT,closing:'Regards,\n{signature}'},
-  overdue:{intro:'Dear {name},\n*Reminder:* the following task(s) are past their target date:',item:'{n} *{subj}*\nTarget Date: {targetDate} {targetTime} ({due})\nDetails: {comments}\nRemarks: {remarks}',closing:'Please update the status at the earliest.\n\nRegards,\n{signature}'},
-  completion:{intro:'Dear {name},\nThe following task(s) have been marked as completed:',item:'{n} *{subj}*\nCompleted: {completedOn}\nRemarks: {remarks}',closing:'Thank you.\n\nRegards,\n{signature}'}
+  assign:{subject:'Task assigned: {subj}{more}',intro:'Dear {name},\nPlease take necessary action on the following task(s):',item:WA_ITEM_DEFAULT,closing:'Please confirm once done.\n\nRegards,\n{signature}'},
+  followup:{subject:'Follow-up: {subj}{more}',intro:'Dear {name},\nFollowing up on the task(s) below. Please share the latest progress:',item:WA_ITEM_DEFAULT,closing:'Regards,\n{signature}'},
+  overdue:{subject:'Overdue: {subj}{more}',intro:'Dear {name},\n*Reminder:* the following task(s) are past their target date:',item:'{n} *{subj}*\nTarget Date: {targetDate} {targetTime} ({due})\nDetails: {comments}\nRemarks: {remarks}',closing:'Please update the status at the earliest.\n\nRegards,\n{signature}'},
+  completion:{subject:'Completed: {subj}{more}',intro:'Dear {name},\nThe following task(s) have been marked as completed:',item:'{n} *{subj}*\nCompleted: {completedOn}\nRemarks: {remarks}',closing:'Thank you.\n\nRegards,\n{signature}'}
 };}
 function defaultWa(){return{signature:'',numbering:'1.',separator:'blank',dateFmt:'long',previewSingle:false,templates:defaultWaTemplates()};}
 const OLD_WA_INTRO='Dear {name}, please action the following:';
@@ -521,7 +562,17 @@ function defaultSettings(){return{
   waIntro:OLD_WA_INTRO,
   waSign:'',
   wa:defaultWa(),
-  exportConfig:{docTitle:'DAILY UPDATE - A&Q BR',dateLabel:'',topHeader:'',footerNote:'',font:'Arial',headerBg:'#E2E8F0',bandBg:'#F5E6D3',fields:['ser','subj','comments','action','remarks'],landscape:false}
+  brand:{name:'Master Task Suite',badge:'HQ',subtitle:'Task register'},
+  priorities:plain(DEFAULT_PRIORITIES),
+  statuses:DEFAULT_OPEN_STATUSES.slice(),
+  doneLabel:DONE,
+  greetFallback:'Sir',
+  voiceLang:'en-US',
+  // Email: 'none' = email button only; 'emailjs' = sent from the browser via EmailJS; 'server' = Firebase Trigger Email extension
+  email:{method:'none',emailjs:{serviceId:'',templateId:'',publicKey:''},fromName:'',replyTo:''},
+  // Daily reminder emails sent by the optional Cloud Function (Firebase Blaze plan only)
+  reminders:{enabled:false,hour:8,timeZone:'Asia/Karachi',overdue:true,dueToday:true,dueSoonDays:0,ownerDigest:false,digestTo:''},
+  exportConfig:{docTitle:'DAILY UPDATE',dateLabel:'',topHeader:'',footerNote:'',font:'Arial',headerBg:'#E2E8F0',bandBg:'#F5E6D3',fields:['ser','subj','comments','action','remarks'],landscape:false}
 };}
 
 /* ================= State ================= */
@@ -588,7 +639,7 @@ function nextSerIn(stage,self){const k=SER_KEY[stage];const n=tasks.filter(t=>t!
 function serFree(stage,v,self){if(!v&&v!==0)return false;const k=SER_KEY[stage];return !tasks.some(t=>t!==self&&inStage(t,stage)&&String(t[k])===String(v));}
 // Give a task a serial in its (new) register: keep the preferred number if nobody else in that register uses it
 function placeSer(t,stage,preferred){const k=SER_KEY[stage];t[k]=(preferred&&serFree(stage,preferred,t))?String(preferred):nextSerIn(stage,t);}
-function logEv(t,ev,extra){t.history=(Array.isArray(t.history)?t.history:[]).concat([Object.assign({at:new Date().toISOString(),ev},extra||{})]).slice(-40);}
+function logEv(t,ev,extra){const e=Object.assign({at:new Date().toISOString(),ev},extra||{});if(e.by===undefined&&who())e.by=who();if(e.by===undefined)delete e.by;t.history=(Array.isArray(t.history)?t.history:[]).concat([e]).slice(-40);}
 function who(){return (cloud.user&&cloud.user.email)||'';}
 
 function deriveCreated(id){
@@ -599,7 +650,7 @@ function deriveCreated(id){
 }
 function normTask(t){
   const isNew=!t||!t.id;
-  const o=Object.assign({id:uidGen(),ser:'',cat:'Review',subj:'',comments:'',assignedStatus:'Unassigned',assignee:'',priority:'IMP',status:'To Do',targetDate:'',targetTime:'',remarks:'',deleted:false},t||{});
+  const o=Object.assign({id:uidGen(),ser:'',cat:'Review',subj:'',comments:'',assignedStatus:'Unassigned',assignee:'',priority:prioCodes()[0],status:openStatuses()[0],targetDate:'',targetTime:'',remarks:'',deleted:false},t||{});
   o.id=String(o.id).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_')||uidGen();
   if(o.assignee==='-')o.assignee='';
   if(o.stage!=='snoozed'&&o.stage!=='archived')o.stage='open';
@@ -620,6 +671,12 @@ function mergeSettings(s){
   DEFAULT_COLUMNS.forEach(c=>{if(!out.columns.some(x=>x.id===c.id))out.columns.push(Object.assign({},c,{visible:false}));});
   if(!Array.isArray(out.categories)||!out.categories.length)out.categories=DEFAULT_CATEGORIES.slice();
   if(!Array.isArray(out.contacts))out.contacts=[];
+  out.brand=Object.assign(d.brand,s.brand||{});
+  out.email=Object.assign(defaultSettings().email,s.email||{});out.email.emailjs=Object.assign(defaultSettings().email.emailjs,(s.email||{}).emailjs||{});
+  out.reminders=Object.assign(defaultSettings().reminders,s.reminders||{});
+  if(!Array.isArray(out.priorities)||!out.priorities.length||!out.priorities.every(p=>p&&p.code))out.priorities=plain(DEFAULT_PRIORITIES);
+  if(!Array.isArray(out.statuses)||!out.statuses.length)out.statuses=DEFAULT_OPEN_STATUSES.slice();
+  out.statuses=out.statuses.filter(x=>x&&x!==DONE);if(!out.statuses.length)out.statuses=DEFAULT_OPEN_STATUSES.slice();
   // WhatsApp: migrate the older single-intro/field settings into the template system once
   if(!s.wa||typeof s.wa!=='object'){
     const wa=defaultWa();
@@ -665,7 +722,7 @@ function applyMove(t,m,opts){
       t.status='Completed';t.completedAt=now;
       placeSer(t,'completed',t.ser);break;
     case 'reopen':
-      t.status=(t.prevStatus&&t.prevStatus!=='Completed')?t.prevStatus:'In Progress';
+      t.status=(t.prevStatus&&t.prevStatus!==DONE)?t.prevStatus:(openStatuses()[1]||openStatuses()[0]);
       placeSer(t,'active',t.ser);break;
     case 'snooze':
       t.stage='snoozed';t.snoozedAt=now;t.snoozedBy=who();t.snoozedFromSer=t.ser||'';
@@ -729,31 +786,44 @@ function handleWriteErr(e){
   else if(c==='invalid_argument')toast('A change could not be saved (too large or not allowed).');
   else toast('Could not reach the cloud. Your change will retry on the next edit.');
 }
-function queueWrite(ref,op,data){
-  if(cloud.kind==='firebase'){fbWrite(ref,op,data);return;}
+function queueWrite(ref,op,data,fields){
+  if(cloud.kind==='firebase'){fbWrite(ref,op,data,fields);return;}
   const key=ref.path;
   if(inflight.has(key)){queued.set(key,{ref,op,data});setSync();return;}
   runWrite(key,ref,op,data);
 }
+function regKey(){return cloud.reg?cloud.reg.kind+':'+cloud.reg.id:'personal';}
 function persistLocal(){
-  if(mode==='cloud'){lsSet('hilmi_cache_v9',{uid:cloud.uid,tasks,settings});return;}
+  if(mode==='cloud'){lsSet('hilmi_cache_v9',{uid:cloud.uid,reg:regKey(),tasks,settings});return;}
   lsSet('hilmi_v9_tasks',tasks);lsSet('hilmi_v9_settings',settings);
 }
+// Fields an Assignee-only member may change (must match firestore.rules)
+const ASSIGNEE_KEYS=['status','remarks','updatedAt','updatedBy','history','completedAt','prevStatus','ser','stage','serSnooze','snoozeReason','snoozeUntil','reactivatedAt'];
 function saveTask(t){
+  const r=role();
+  if(r==='viewer')return;
   t.updatedAt=Date.now();
-  if(mode==='cloud')queueWrite(cloud.col.doc(t.id),'set',plain(t));
+  if(who())t.updatedBy=who();
+  if(r!=='assignee')t.assigneeEmail=emailForAssignee(t);
+  if(mode==='cloud'){
+    if(r==='assignee'){const o=plain(t),u={};ASSIGNEE_KEYS.forEach(k=>{if(o[k]!==undefined)u[k]=o[k];});queueWrite(cloud.col.doc(t.id),'update',u);}
+    else queueWrite(cloud.col.doc(t.id),'set',plain(t));
+  }
   persistLocal();
 }
 function removeTaskStore(id){
   if(mode==='cloud')queueWrite(cloud.col.doc(id),'del');
   persistLocal();
 }
-let settingsTimer=null;
+let settingsTimer=null,settingsDirty=false;
 function saveSettings(){
   persistLocal();
-  if(mode!=='cloud')return;
-  clearTimeout(settingsTimer);
-  settingsTimer=setTimeout(()=>queueWrite(cloud.ws,'set',{settings:plain(settings),v:SCHEMA}),400);
+  if(mode!=='cloud'||!can('setup'))return;
+  clearTimeout(settingsTimer);settingsDirty=true;
+  settingsTimer=setTimeout(()=>{settingsDirty=false;
+    if(cloud.reg&&cloud.reg.kind==='shared')queueWrite(cloud.ws,'merge',{settings:plain(settings),v:SCHEMA},['settings','v']);
+    else queueWrite(cloud.ws,'set',{settings:plain(settings),v:SCHEMA});
+  },400);
 }
 
 function loadLocal(){
@@ -762,13 +832,31 @@ function loadLocal(){
     const old=lsGet('hilmi_tasks_v8');
     if(old){t=old;s={columns:lsGet('hilmi_columns_v8'),categories:lsGet('hilmi_categories_v8')};}
   }
-  tasks=(t||[]).map(normTask);
   settings=mergeSettings(s);
+  tasks=(t||[]).map(normTask);
 }
+
+/* ================= Roles =================
+   Personal register: you are always the Owner.
+   Shared register: Owner (full control), Editor (all tasks, no Setup or members),
+   Assignee (only tasks assigned to their email; status and remarks), Viewer (read-only). */
+const ROLE_LABEL={owner:'Owner',editor:'Editor',assignee:'Assignee',viewer:'Viewer'};
+const ROLE_HINT={owner:'Full control: tasks, Setup, members, delete',editor:'Adds and edits all tasks; no Setup or members',assignee:'Sees only tasks assigned to them; can change status and remarks',viewer:'Read-only'};
+function role(){return (mode==='cloud'&&cloud.kind==='firebase'&&cloud.reg)?(cloud.reg.role||'viewer'):'owner';}
+function can(x){
+  const r=role();
+  switch(x){
+    case 'edit':case 'send':return r==='owner'||r==='editor';
+    case 'status':return r!=='viewer';
+    default:return r==='owner'; // setup, purge, backup, members
+  }
+}
+function canField(f){const r=role();if(r==='owner'||r==='editor')return true;if(r==='assignee')return f==='status'||f==='remarks';return false;}
+
 /* ---------- Self-hosted sync: Firebase (Auth + Firestore) ---------- */
 const FB='https://www.gstatic.com/firebasejs/10.12.2/';
-let wakeTimer=null,fbPending=0,fbUnsubs=[],localSnapshot=null,uploadDismissed=false;
-function fbConfig(){const c=window.HILMI_FIREBASE_CONFIG;return c&&c.apiKey&&!/PASTE/i.test(c.apiKey)?c:null;}
+let wakeTimer=null,fbPending=0,fbUnsubs=[],regUnsubs=[],regListUnsubs=[],localSnapshot=null,uploadDismissed=false;
+function fbConfig(){const c=window.HILMI_FIREBASE_CONFIG||window.MTS_FIREBASE_CONFIG;return c&&c.apiKey&&!/PASTE/i.test(c.apiKey)?c:null;}
 async function bootFirebase(cfg){
   cloud.kind='firebase';cloud.note='Connecting…';setSync();
   let A,AU,F;
@@ -779,61 +867,116 @@ async function bootFirebase(cfg){
   let fs;
   try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})},dbId);}
   catch(e){fs=F.getFirestore(app,dbId);}
+  if(window.__MTS_EMULATOR){try{F.connectFirestoreEmulator(fs,'127.0.0.1',window.__MTS_EMULATOR.fs);}catch(e){}}
   // Small adapter so the rest of the app can use ref.set / ref.onSnapshot style calls
   const snapDoc=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
-  const wrapDoc=r=>({path:r.path,id:r.id,set:d=>F.setDoc(r,d),delete:()=>F.deleteDoc(r),collection:n=>wrapCol(F.collection(r,n)),
+  const wrapQ=q=>({onSnapshot:(o,n,e)=>F.onSnapshot(q,o,s=>n({docs:s.docs.map(snapDoc),metadata:s.metadata}),e)});
+  const wrapDoc=r=>({path:r.path,id:r.id,set:(d,o)=>o?F.setDoc(r,d,o):F.setDoc(r,d),update:d=>F.updateDoc(r,d),delete:()=>F.deleteDoc(r),get:()=>F.getDoc(r).then(snapDoc),collection:n=>wrapCol(F.collection(r,n)),
     onSnapshot:(o,n,e)=>F.onSnapshot(r,o,s=>n(snapDoc(s)),e)});
-  const wrapCol=r=>({path:r.path,doc:id=>wrapDoc(F.doc(r,id)),
+  const wrapCol=r=>({path:r.path,doc:id=>wrapDoc(F.doc(r,id)),add:d=>F.addDoc(r,d),where:(f,op,v)=>wrapQ(F.query(r,F.where(f,op,v))),
     onSnapshot:(o,n,e)=>F.onSnapshot(r,o,s=>n({docs:s.docs.map(snapDoc),metadata:s.metadata}),e)});
-  cloud.fs={doc:path=>wrapDoc(F.doc(fs,path))};
+  cloud.fs={doc:path=>wrapDoc(F.doc(fs,path)),col:path=>wrapCol(F.collection(fs,path))};
   const auth=AU.getAuth(app);
+  if(window.__MTS_EMULATOR){try{AU.connectAuthEmulator(auth,'http://127.0.0.1:'+window.__MTS_EMULATOR.auth,{disableWarnings:true});}catch(e){}}
   cloud.auth={
     onAuthStateChanged:cb=>AU.onAuthStateChanged(auth,cb),
     signInWithEmailAndPassword:(e,pw)=>AU.signInWithEmailAndPassword(auth,e,pw),
     createUserWithEmailAndPassword:(e,pw)=>AU.createUserWithEmailAndPassword(auth,e,pw),
     sendPasswordResetEmail:e=>AU.sendPasswordResetEmail(auth,e),
+    sendVerification:()=>AU.sendEmailVerification(auth.currentUser),
+    refresh:async()=>{await AU.reload(auth.currentUser);await auth.currentUser.getIdToken(true);return auth.currentUser;},
     signOut:()=>AU.signOut(auth)
   };
   cloud.auth.onAuthStateChanged(user=>{
-    fbUnsubs.forEach(u=>u());fbUnsubs=[];
+    [fbUnsubs,regUnsubs,regListUnsubs].forEach(a=>{a.forEach(u=>u());a.length=0;});
     if(user){attachFirebase(user);closeSignIn();}
-    else{mode='local';cloud.user=null;cloud.loaded=false;cloud.note='Signed out · this device only';loadLocal();renderAll();openSignIn();}
+    else{mode='local';cloud.user=null;cloud.reg=null;cloud.loaded=false;cloud.note='Signed out · this device only';loadLocal();renderAll();openSignIn();}
   });
   window.addEventListener('online',setSync);window.addEventListener('offline',setSync);
 }
 function attachFirebase(user){
   if(mode==='local')localSnapshot={tasks:tasks.filter(t=>!t.deleted).map(t=>Object.assign({},t)),settings:plain(settings)};
-  cloud.user=user;cloud.uid=user.uid;cloud.loaded=false;
-  cloud.ws=cloud.fs.doc('users/'+user.uid);
-  cloud.col=cloud.ws.collection('tasks');
+  cloud.user=user;cloud.uid=user.uid;cloud.email=String(user.email||'').toLowerCase().trim();cloud.loaded=false;
   mode='cloud';
+  cloud.personal={kind:'personal',id:user.uid,name:'My register',role:'owner'};
+  cloud.owned=[];cloud.member=[];cloud.ownedLoaded=false;cloud.memberLoaded=false;
+  const last=lsGet('hilmi_lastReg');
+  cloud.pendingReg=(last&&last.uid===user.uid&&last.key&&last.key!=='personal:'+user.uid)?last.key:null;
+  watchRegisters();
+  checkMailConfig();
+  if(cloud.pendingReg){tasks=[];setSync();renderAll();setTimeout(()=>{if(cloud.pendingReg){cloud.pendingReg=null;openRegister(cloud.personal);}},6000);}
+  else openRegister(cloud.personal);
+}
+function regFromDoc(d){const x=d.data()||{};return {kind:'shared',id:d.id,name:x.name||'Shared register',owner:x.owner,ownerEmail:x.ownerEmail||'',role:x.owner===cloud.uid?'owner':((x.roles||{})[cloud.email]||''),data:x};}
+function watchRegisters(){
+  regListUnsubs.forEach(u=>u());regListUnsubs.length=0;
+  const col=cloud.fs.col('registers');
+  regListUnsubs.push(col.where('owner','==',cloud.uid).onSnapshot({},s=>{cloud.owned=s.docs.map(regFromDoc);cloud.ownedLoaded=true;regsChanged();},e=>{console.warn(e);cloud.ownedLoaded=true;regsChanged();}));
+  if(cloud.user.emailVerified&&cloud.email)
+    regListUnsubs.push(col.where('memberEmails','array-contains',cloud.email).onSnapshot({},s=>{cloud.member=s.docs.map(regFromDoc).filter(r=>r.owner!==cloud.uid&&r.role);cloud.memberLoaded=true;regsChanged();},e=>{console.warn(e);cloud.memberLoaded=true;regsChanged();}));
+  else{cloud.member=[];cloud.memberLoaded=true;}
+}
+function allRegs(){return cloud.personal?[cloud.personal].concat(cloud.owned||[],cloud.member||[]):[];}
+function regsChanged(){
+  const ready=cloud.ownedLoaded&&cloud.memberLoaded;
+  if(cloud.pendingReg){if(!ready)return;const r=allRegs().find(x=>x.kind+':'+x.id===cloud.pendingReg);cloud.pendingReg=null;openRegister(r||cloud.personal);return;}
+  if(cloud.reg&&cloud.reg.kind==='shared'){
+    const r=allRegs().find(x=>x.kind==='shared'&&x.id===cloud.reg.id);
+    if(!r){if(ready){toast(`You no longer have access to “${cloud.reg.name}”. Showing your own register.`);openRegister(cloud.personal);}return;}
+    const was=cloud.reg.role;
+    if(r.role!==was){
+      if(was==='assignee'||r.role==='assignee'){openRegister(r);toast('Your role in this register is now '+ROLE_LABEL[r.role]);return;}
+      toast('Your role in this register is now '+ROLE_LABEL[r.role]);
+    }
+    // keep the same object (listeners compare by register key) but refresh its details
+    Object.assign(cloud.reg,{name:r.name,role:r.role,data:r.data,ownerEmail:r.ownerEmail,owner:r.owner});
+  }
+  requestRender();
+}
+function openRegister(r){
+  regUnsubs.forEach(u=>u());regUnsubs.length=0;
+  cloud.reg=r;cloud.loaded=false;ui.selected.clear();
+  const key=regKey();
+  lsSet('hilmi_lastReg',{uid:cloud.uid,key:r.kind+':'+r.id});
+  cloud.ws=r.kind==='personal'?cloud.fs.doc('users/'+cloud.uid):cloud.fs.doc('registers/'+r.id);
+  cloud.col=cloud.ws.collection('tasks');
   const cache=lsGet('hilmi_cache_v9');
-  if(cache&&cache.uid===user.uid){tasks=(cache.tasks||[]).map(normTask);settings=mergeSettings(cache.settings);}else tasks=[];
+  if(cache&&cache.uid===cloud.uid&&(cache.reg||('personal:'+cloud.uid))===regKey()){tasks=(cache.tasks||[]).map(normTask);settings=mergeSettings(cache.settings);}
+  else{settings=mergeSettings(r.kind==='shared'&&r.data?r.data.settings:null);tasks=[];}
   setSync();renderAll();
-  fbUnsubs.push(cloud.ws.onSnapshot({includeMetadataChanges:true},snap=>{
-    if(snap.exists){settings=mergeSettings((snap.data()||{}).settings);persistLocal();requestRender();}
-  },err=>{syncErr=true;setSync();}));
-  fbUnsubs.push(cloud.col.onSnapshot({includeMetadataChanges:true},snap=>{
+  regUnsubs.push(cloud.ws.onSnapshot({includeMetadataChanges:true},snap=>{
+    if(regKey()!==key)return;
+    // while a local Setup change is waiting to be written, keep it instead of the older copy from the cloud
+    if(snap.exists){const d=snap.data()||{};if(!settingsDirty)settings=mergeSettings(d.settings);if(r.kind==='shared'){cloud.reg.data=d;cloud.reg.name=d.name||cloud.reg.name;}persistLocal();requestRender();}
+  },err=>{console.warn(err);}));
+  const q=r.role==='assignee'?cloud.col.where('assigneeEmail','==',cloud.email):cloud.col;
+  regUnsubs.push(q.onSnapshot({includeMetadataChanges:true},snap=>{
+    if(regKey()!==key)return;
     tasks=snap.docs.map(d=>normTask(Object.assign({},d.data(),{id:d.id})));
     if(!snap.metadata.fromCache)cloud.loaded=true;
     persistLocal();requestRender();
     clearTimeout(wakeTimer);wakeTimer=setTimeout(wakeDueTasks,400);
-  },err=>{syncErr=true;setSync();console.error(err);toast(err&&err.code==='permission-denied'?'This account is not allowed to use this register. Check the email in your Firestore rules.':(err&&/does not exist|not-found/i.test((err.code||'')+' '+(err.message||''))?'Cloud database not found. Check databaseId in firebase-config.js.':'Live sync stopped. Reload to reconnect.'));}));
+  },err=>{syncErr=true;setSync();console.error(err);toast(err&&err.code==='permission-denied'?'You do not have access to this register. Check the Firestore rules, or ask the owner.':(err&&/does not exist|not-found/i.test((err.code||'')+' '+(err.message||''))?'Cloud database not found. Check databaseId in firebase-config.js.':'Live sync stopped. Reload to reconnect.'));}));
 }
-function fbWrite(ref,op,data){
+// Server email is available when the Trigger Email extension is installed and your email is listed in config/mail.allowed
+async function checkMailConfig(){
+  cloud.mailAllowed=false;
+  try{const d=await cloud.fs.doc('config/mail').get();const a=d.exists?((d.data()||{}).allowed||[]):[];cloud.mailAllowed=a.map(x=>String(x).toLowerCase()).includes(cloud.email);}catch(e){}
+}
+function fbWrite(ref,op,data,fields){
   fbPending++;setSync();
-  const p=op==='del'?ref.delete():ref.set(data);
-  p.then(()=>{syncErr=false;}).catch(e=>{syncErr=true;toast(e&&e.code==='permission-denied'?'Not allowed to save. Check your Firestore rules.':'A change could not be saved to the cloud.');})
+  const p=op==='del'?ref.delete():op==='update'?ref.update(data):op==='merge'?ref.set(data,{mergeFields:fields}):ref.set(data);
+  p.then(()=>{syncErr=false;}).catch(e=>{console.error(e);syncErr=true;toast(e&&e.code==='permission-denied'?'Not allowed to save that change in this register.':'A change could not be saved to the cloud.');})
    .finally(()=>{fbPending--;setSync();});
 }
 let signInDlg=null;
 function closeSignIn(){if(signInDlg){signInDlg._close();signInDlg=null;}}
 function authMsg(e){const c=(e&&e.code)||'';
-  return ({'auth/invalid-credential':'Email or password is wrong.','auth/wrong-password':'Email or password is wrong.','auth/user-not-found':'No account with that email. Use Create account.','auth/email-already-in-use':'An account with that email exists. Use Sign in.','auth/weak-password':'Use a password of at least 6 characters.','auth/invalid-email':'That email address is not valid.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/operation-not-allowed':'Sign-up is turned off for this register.','auth/admin-restricted-operation':'Sign-up is turned off for this register.','auth/unauthorized-domain':'This web address is not authorised in Firebase. Add it under Authentication → Settings → Authorized domains.'})[c]||('Sign-in failed ('+(c||'unknown')+').');}
+  return ({'auth/invalid-credential':'Email or password is wrong.','auth/wrong-password':'Email or password is wrong.','auth/user-not-found':'No account with that email. Use Create account.','auth/email-already-in-use':'An account with that email exists. Use Sign in.','auth/weak-password':'Use a password of at least 6 characters.','auth/invalid-email':'That email address is not valid.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/operation-not-allowed':'Sign-up is turned off on this site. Ask the site owner to create your account.','auth/admin-restricted-operation':'Sign-up is turned off on this site. Ask the site owner to create your account.','auth/unauthorized-domain':'This web address is not authorised in Firebase. Add it under Authentication → Settings → Authorized domains.'})[c]||('Sign-in failed ('+(c||'unknown')+').');}
 function openSignIn(){
   if(signInDlg)return;
   signInDlg=openDlg({title:'Sign in to sync',body:`
-    <p class="hint">Sign in to see the same register on your phone and laptop. Tasks are stored in your own Firebase database.</p>
+    <p class="hint">Sign in, or create an account, to keep your tasks in the cloud and see them on every device. Each account has its own private register. Shared registers appear when their Owner adds your email and you have verified it.</p>
     <form id="siForm" style="display:flex;flex-direction:column;gap:14px" autocomplete="on">
     <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="username" inputmode="email"></div>
     <div class="field"><label for="siPass">Password</label><input id="siPass" type="password" autocomplete="current-password"></div><button type="submit" hidden></button></form>
@@ -845,7 +988,7 @@ function openSignIn(){
   const err=m=>{er.hidden=!m;er.textContent=m||'';};
   const run=async fn=>{err('');d.querySelectorAll('footer .btn').forEach(b=>b.disabled=true);try{await fn();}catch(e){err(authMsg(e));}d.querySelectorAll('footer .btn').forEach(b=>b.disabled=false);};
   d.querySelector('#siGo').onclick=()=>run(()=>cloud.auth.signInWithEmailAndPassword(em.value.trim(),pw.value));
-  d.querySelector('#siCreate').onclick=()=>run(()=>cloud.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value));
+  d.querySelector('#siCreate').onclick=()=>run(async()=>{await cloud.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);try{await cloud.auth.sendVerification();toast('Account created. A verification link was sent to your email: open it to join shared registers.');}catch(e){}});
   d.querySelector('#siReset').onclick=()=>{if(!em.value.trim()){err('Type your email first.');return;}run(async()=>{await cloud.auth.sendPasswordResetEmail(em.value.trim());toast('Password reset email sent');});};
   d.querySelector('#siLocal').onclick=()=>closeSignIn();
   d.querySelector('#siForm').addEventListener('submit',e=>{e.preventDefault();d.querySelector('#siGo').click();});
@@ -916,8 +1059,10 @@ function effectiveSort(){return sortAvailable(ui.sort,ui.filter)?ui.sort:'ser-as
 function tsOf(v){if(v==null||v==='')return null;const n=typeof v==='number'?v:Date.parse(v);return isNaN(n)?null:n;}
 function cmpNum(a,b,desc){if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return -1;return desc?b-a:a-b;}
 function cmpStr(a,b){a=String(a||'').toLowerCase();b=String(b||'').toLowerCase();if(!a&&!b)return 0;if(!a)return 1;if(!b)return -1;return a.localeCompare(b);}
-function statusRank(t){const s=stageOf(t);if(s==='active')return t.status==='In Progress'?0:1;return {snoozed:2,completed:3,archived:4}[s];}
-function statusLabel(t){const s=stageOf(t);if(s==='snoozed')return 'Snoozed';if(s==='archived')return 'Archived';return t.status;}
+// Active tasks rank by the reverse order of the open statuses (the furthest-along status first), then the other stages
+function statusRank(t){const s=stageOf(t);if(s==='active'){const o=openStatuses(),i=o.indexOf(t.status);return i<0?o.length:o.length-1-i;}return 100+{snoozed:0,completed:1,archived:2}[s];}
+function statusLabel(t){const s=stageOf(t);if(s==='snoozed')return 'Snoozed';if(s==='archived')return 'Archived';return statusText(t.status);}
+function matchStatus(v){const x=String(v||'').toLowerCase().trim();if(!x)return null;if(x===DONE.toLowerCase()||x===String(settings.doneLabel||'').toLowerCase())return DONE;return openStatuses().find(s=>s.toLowerCase()===x)||null;}
 function assigneeName(t){return t.assignedStatus==='Assigned'?String(t.assignee||'').trim():'';}
 function sortList(list,key){
   const tie=(a,b)=>serNum(a)-serNum(b)||cmpNum(a.createdAt,b.createdAt)||String(a.id).localeCompare(String(b.id));
@@ -931,8 +1076,8 @@ function sortList(list,key){
     'created-asc':(a,b)=>cmpNum(a.createdAt,b.createdAt)||tie(a,b),
     'updated-desc':(a,b)=>cmpNum(a.updatedAt,b.updatedAt,true)||tie(a,b),
     'updated-asc':(a,b)=>cmpNum(a.updatedAt,b.updatedAt)||tie(a,b),
-    'prio-desc':(a,b)=>(PRIO_RANK[a.priority]??9)-(PRIO_RANK[b.priority]??9)||tie(a,b),
-    'prio-asc':(a,b)=>(PRIO_RANK[b.priority]??-1)-(PRIO_RANK[a.priority]??-1)||tie(a,b),
+    'prio-desc':(a,b)=>prioRank(a.priority)-prioRank(b.priority)||tie(a,b),
+    'prio-asc':(a,b)=>prioRank(b.priority)-prioRank(a.priority)||tie(a,b),
     'assignee':(a,b)=>cmpStr(assigneeName(a),assigneeName(b))||tie(a,b),
     'cat':(a,b)=>cmpStr(a.cat,b.cat)||tie(a,b),
     'subj':(a,b)=>cmpStr(a.subj,b.subj)||tie(a,b),
@@ -954,7 +1099,7 @@ function groupOf(t,g){
     case 'assignee':{const n=assigneeName(t);return n?{key:'a:'+n.toLowerCase(),label:n,rank:[0,n.toLowerCase()]}:{key:'a:-',label:'Unassigned',rank:[1,'']};}
     case 'cat':{const i=settings.categories.indexOf(t.cat);return {key:'c:'+t.cat,label:t.cat||'—',rank:[i<0?999:i,String(t.cat||'').toLowerCase()]};}
     case 'status':return {key:'s:'+statusRank(t),label:statusLabel(t),rank:[statusRank(t),'']};
-    case 'prio':return {key:'p:'+t.priority,label:PRIO_LONG[t.priority]||t.priority,rank:[PRIO_RANK[t.priority]??9,'']};
+    case 'prio':return {key:'p:'+t.priority,label:prioLong(t.priority),rank:[prioRank(t.priority),'']};
     case 'due':{
       const i=dueInfo(t);
       if(i){const L={overdue:'Overdue',today:'Due today',soon:'Due in 1–3 days',later:'Later',none:'No target date'};const R={overdue:0,today:1,soon:2,later:3,none:4};return {key:'d:'+i.cls,label:L[i.cls],rank:[R[i.cls],'']};}
@@ -1007,7 +1152,26 @@ function saveView(){lsSet('hilmi_view_v10',{sort:ui.sort,group:ui.group,filter:u
 /* ================= Render ================= */
 function isEditingInline(){const a=document.activeElement;return a&&a.closest&&a.closest('#tbody')&&(a.isContentEditable||a.tagName==='INPUT');}
 function requestRender(){if(isEditingInline()){pendingRender=true;return;}renderAll();}
-function renderAll(){pendingRender=false;renderCounts();renderCats();renderSortOptions();renderTable();setSync();}
+function renderAll(){pendingRender=false;applyChrome();renderCounts();renderCats();renderSortOptions();renderTable();setSync();}
+// Branding, register switcher and role-based visibility of buttons and menu items
+function applyChrome(){
+  const b=settings.brand||{};
+  $('#brandBadge').textContent=b.badge||'';$('#brandBadge').hidden=!b.badge;
+  $('#brandName').textContent=b.name||'Task Suite';$('#brandSub').textContent=b.subtitle||'';$('#brandSub').hidden=!b.subtitle;
+  document.title=b.name||'Task Suite';
+  lsSet('hilmi_brand',{name:b.name,badge:b.badge,subtitle:b.subtitle});
+  const fb=mode==='cloud'&&cloud.kind==='firebase';
+  $$('#menu [data-need]').forEach(x=>{const n=x.dataset.need;x.hidden=n==='firebase'?!fb:!can(n);});
+  $('#btnAdd').hidden=!can('edit');$('#btnImport').hidden=!can('edit');$('#btnRemindAll').hidden=!can('send');
+  $('#btnVoice').hidden=!can('edit')||!SR;
+  $('#menuVer').textContent=(b.name||'Task Suite')+' '+APP_VERSION+(fb&&cloud.reg?' · '+ROLE_LABEL[role()]:'');
+  const rs=$('#regSel');
+  if(fb&&cloud.reg){
+    const regs=allRegs();
+    rs.hidden=false;
+    rs.innerHTML=regs.map(r=>`<option value="${esc(r.kind+':'+r.id)}"${r===cloud.reg||(r.kind===cloud.reg.kind&&r.id===cloud.reg.id)?' selected':''}>${esc(r.name)}${r.role&&r.role!=='owner'?' ('+ROLE_LABEL[r.role]+')':r.kind==='shared'?' (shared)':''}</option>`).join('')+'<option value="__manage">Manage registers…</option>';
+  }else rs.hidden=true;
+}
 
 function renderCounts(){
   const live=tasks.filter(t=>!t.deleted);
@@ -1027,7 +1191,7 @@ function renderCounts(){
   else ob.hidden=true;
   const ib=$('#infoBanner');
   if(mode==='cloud'&&!cloud.loaded&&!tasks.length){ib.hidden=false;ib.innerHTML=icon('cloud')+'<span>Loading your tasks from the cloud…</span>';}
-  else if(mode==='cloud'&&cloud.kind==='firebase'&&cloud.loaded&&!uploadDismissed&&localSnapshot&&localSnapshot.tasks.length&&!localSnapshot.tasks.every(t=>tasks.some(x=>x.id===t.id))){
+  else if(mode==='cloud'&&cloud.kind==='firebase'&&cloud.loaded&&cloud.reg&&cloud.reg.kind==='personal'&&!uploadDismissed&&localSnapshot&&localSnapshot.tasks.length&&!localSnapshot.tasks.every(t=>tasks.some(x=>x.id===t.id))){
     ib.hidden=false;ib.innerHTML=icon('upload')+`<span>${localSnapshot.tasks.length} tasks are saved on this device but not in the cloud.</span><button class="btn primary" id="ibUp">Upload to cloud</button><button class="btn ghost" id="ibNo" style="margin-left:0">Not now</button>`;
     ib.querySelector('#ibUp').onclick=uploadLocalTasks;ib.querySelector('#ibNo').onclick=()=>{uploadDismissed=true;renderCounts();};
   }
@@ -1049,14 +1213,20 @@ function optList(arr,cur){return arr.map(v=>`<option value="${esc(v)}"${v===cur?
 function contactsDatalist(){return `<datalist id="dlContacts">${settings.contacts.map(c=>`<option value="${esc(c.name)}"></option>`).join('')}</datalist>`;}
 
 function rowActions(t){
-  if(t.deleted)return `<button class="btn" data-act="restore" title="Restore from Trash">${icon('undo')}</button><button class="btn danger" data-act="purge" title="Delete forever">${icon('trash')}</button>`;
+  const view=`<button class="btn ghost" data-act="edit" title="${can('edit')?'Edit':'View'}">${icon(can('edit')?'edit':'eye')}</button>`;
+  if(t.deleted){
+    if(!can('edit'))return view;
+    return `<button class="btn" data-act="restore" title="Restore from Trash">${icon('undo')}</button>`+(can('purge')?`<button class="btn danger" data-act="purge" title="Delete forever">${icon('trash')}</button>`:'');
+  }
+  if(!can('edit'))return view;
   const s=stageOf(t),over=isOverdue(t);
   const wa=`<button class="btn ghost wa-i" data-act="wa" title="${over?'WhatsApp overdue reminder':'Send on WhatsApp'}">${icon(over?'bell':'msg')}</button>`;
+  const em=`<button class="btn ghost" data-act="email" title="Email the assignee">${icon('mail')}</button>`;
   const edit=`<button class="btn ghost" data-act="edit" title="${s==='archived'?'View / edit':'Edit'}">${icon('edit')}</button>`;
   const trash=`<button class="btn ghost" data-act="trash" title="Move to Trash">${icon('trash')}</button>`;
-  if(s==='active')return wa+`<button class="btn ghost" data-act="mv:snooze" title="Snooze (set aside)">${icon('snooze')}</button>`+edit+trash;
-  if(s==='completed')return wa+`<button class="btn ghost" data-act="mv:archive" title="Move to Archive">${icon('archive')}</button>`+edit+trash;
-  if(s==='snoozed')return `<button class="btn ghost act-go" data-act="mv:reactivate" title="Reactivate (back to Active)">${icon('play')}</button>`+wa+edit+trash;
+  if(s==='active')return wa+em+`<button class="btn ghost" data-act="mv:snooze" title="Snooze (set aside)">${icon('snooze')}</button>`+edit+trash;
+  if(s==='completed')return wa+em+`<button class="btn ghost" data-act="mv:archive" title="Move to Archive">${icon('archive')}</button>`+edit+trash;
+  if(s==='snoozed')return `<button class="btn ghost act-go" data-act="mv:reactivate" title="Reactivate (back to Active)">${icon('play')}</button>`+wa+em+edit+trash;
   return `<button class="btn ghost act-go" data-act="mv:unarchive" title="Restore to Completed">${icon('undo')}</button>`+edit+trash;
 }
 function renderTable(){
@@ -1074,31 +1244,33 @@ function renderTable(){
   let html='';
   const row=t=>{
     const s=stageOf(t),di=dueInfo(t),cls=di?di.cls:'',done=isDone(t),showStage=ui.filter==='all'||ui.filter==='trash';
+    const ce=f=>(!t.deleted&&canField(f))?'true':'false',dis=f=>canField(f)?'':'disabled';
     let r=`<tr class="task${cls==='overdue'?' is-overdue':''}${cls==='today'?' is-today':''}${cls==='soon'?' is-soon':''}${s==='completed'?' is-done':''}${s==='snoozed'?' is-snoozed':''}${s==='archived'?' is-archived is-done':''}" data-id="${esc(t.id)}"><td class="c-chk"><input type="checkbox" class="rowchk" ${ui.selected.has(t.id)?'checked':''} aria-label="Select task"></td>`;
     cols.forEach(c=>{
       const L=esc(c.label);
       switch(c.id){
         case 'ser':{
           const pre=SER_PREFIX[s];
-          r+=`<td class="c-ser" data-label="${L}" title="Entered ${esc(fmtStamp(t.createdAt)||'(date not recorded)')}">${pre?`<span class="ser serpre">${pre}</span>`:''}<span class="ser" contenteditable="${t.deleted?'false':'true'}" data-f="ser" inputmode="numeric">${esc(dispSer(t))}</span>${showStage&&s!=='active'?`<span class="stg stg-${s}">${STAGE_LABEL[s]}</span>`:''}</td>`;break;}
-        case 'cat':r+=`<td data-label="${L}"><select class="cell-sel" data-f="cat">${optList(settings.categories.includes(t.cat)?settings.categories:settings.categories.concat([t.cat]),t.cat)}</select></td>`;break;
-        case 'subj':r+=`<td class="c-subj" data-label="${L}"><div class="subj" contenteditable="true" data-f="subj">${esc(t.subj)}</div>${s==='snoozed'&&t.snoozeUntil?`<div class="snz-note wake">${icon('play')} Wakes ${esc(wakeLabel(t))}</div>`:''}${s==='snoozed'&&t.snoozeReason?`<div class="snz-note">${icon('snooze')} ${esc(t.snoozeReason)}</div>`:''}</td>`;break;
+          r+=`<td class="c-ser" data-label="${L}" title="Entered ${esc(fmtStamp(t.createdAt)||'(date not recorded)')}">${pre?`<span class="ser serpre">${pre}</span>`:''}<span class="ser" contenteditable="${ce('ser')}" data-f="ser" inputmode="numeric">${esc(dispSer(t))}</span>${showStage&&s!=='active'?`<span class="stg stg-${s}">${STAGE_LABEL[s]}</span>`:''}</td>`;break;}
+        case 'cat':r+=`<td data-label="${L}"><select class="cell-sel" data-f="cat" ${dis('cat')}>${optList(settings.categories.includes(t.cat)?settings.categories:settings.categories.concat([t.cat]),t.cat)}</select></td>`;break;
+        case 'subj':r+=`<td class="c-subj" data-label="${L}"><div class="subj" contenteditable="${ce('subj')}" data-f="subj">${esc(t.subj)}</div>${s==='snoozed'&&t.snoozeUntil?`<div class="snz-note wake">${icon('play')} Wakes ${esc(wakeLabel(t))}</div>`:''}${s==='snoozed'&&t.snoozeReason?`<div class="snz-note">${icon('snooze')} ${esc(t.snoozeReason)}</div>`:''}</td>`;break;
         case 'comments':{
           const exp=ui.expanded.has(t.id);const long=(t.comments||'').split('\n').length>4||(t.comments||'').length>260;
-          r+=`<td data-label="${L}"><div class="gist${long&&!exp?' clamp':''}" contenteditable="true" data-f="comments">${esc(t.comments)}</div>${long?`<button class="more-link" data-act="expand">${exp?'Show less':'Show all'}</button>`:''}</td>`;break;}
+          r+=`<td data-label="${L}"><div class="gist${long&&!exp?' clamp':''}" contenteditable="${ce('comments')}" data-f="comments">${esc(t.comments)}</div>${long?`<button class="more-link" data-act="expand">${exp?'Show less':'Show all'}</button>`:''}</td>`;break;}
         case 'assigned':{
           const as=t.assignedStatus==='Assigned';
-          r+=`<td data-label="${L}"><div class="stack duo"><select class="cell-sel pill ${as?'a-Assigned':''}" data-f="assignedStatus">${optList(['Unassigned','Assigned'],as?'Assigned':'Unassigned')}</select><input class="cell-in" data-f="assignee" list="dlContacts" value="${esc(as?t.assignee:'')}" placeholder="${as?'Assignee name':'—'}" ${as?'':'disabled'}></div></td>`;break;}
+          r+=`<td data-label="${L}"><div class="stack duo"><select class="cell-sel pill ${as?'a-Assigned':''}" data-f="assignedStatus" ${dis('assignee')}>${optList(['Unassigned','Assigned'],as?'Assigned':'Unassigned')}</select><input class="cell-in" data-f="assignee" list="dlContacts" value="${esc(as?t.assignee:'')}" placeholder="${as?'Assignee name':'—'}" ${as&&canField('assignee')?'':'disabled'}></div></td>`;break;}
         case 'action':{
-          const stOpts=s==='snoozed'?STATUSES.map(v=>`<option value="${v}"${v===t.status?' selected':''}>${v==='Completed'?'Completed (un-snooze)':v}</option>`).join(''):optList(STATUSES,t.status);
-          r+=`<td data-label="${L}"><div class="stack duo"><select class="cell-sel pill p-${esc(t.priority)}" data-f="priority">${optList(PRIORITIES,t.priority)}</select><select class="cell-sel pill ${done?'s-Completed':t.status==='In Progress'?'s-InProgress':''}" data-f="status" ${s==='archived'?'disabled title="Archived tasks stay completed. Restore to Completed to change."':''}>${stOpts}</select></div></td>`;break;}
+          const stOpts=statusOptions(t.status,s==='snoozed');
+          const inProg=!done&&openStatuses().indexOf(t.status)>0;
+          r+=`<td data-label="${L}"><div class="stack duo"><select class="cell-sel pill ${prioClass(t.priority)}" data-f="priority" ${dis('priority')}>${prioOptions(t.priority)}</select><select class="cell-sel pill ${done?'s-Completed':inProg?'s-InProgress':''}" data-f="status" ${s==='archived'?'disabled title="Archived tasks stay completed. Restore to Completed to change."':dis('status')}>${stOpts}</select></div></td>`;break;}
         case 'targetDate':{
           let flag='';
           if(di&&di.d!==null){if(cls==='overdue')flag=`<span class="flag over">Overdue ${-di.d}d</span>`;else if(cls==='today')flag='<span class="flag today">Due today</span>';else if(cls==='soon')flag=`<span class="flag soon">Due soon · ${di.d}d</span>`;}
-          r+=`<td data-label="${L}"><input type="date" class="cell-in due" data-f="targetDate" value="${esc(t.targetDate)}">${t.targetTime?`<span class="due-time">${icon('clock')}${esc(t.targetTime)}</span>`:''}${flag}</td>`;break;}
-        case 'remarks':r+=`<td data-label="${L}"><div contenteditable="true" data-f="remarks">${esc(t.remarks)}</div></td>`;break;
+          r+=`<td data-label="${L}"><input type="date" class="cell-in due" data-f="targetDate" ${dis('targetDate')} value="${esc(t.targetDate)}">${t.targetTime?`<span class="due-time">${icon('clock')}${esc(t.targetTime)}</span>`:''}${flag}</td>`;break;}
+        case 'remarks':r+=`<td data-label="${L}"><div contenteditable="${ce('remarks')}" data-f="remarks">${esc(t.remarks)}</div></td>`;break;
         case 'created':r+=`<td data-label="${L}"><span class="due">${esc(fmtStamp(t.createdAt)||'—')}</span></td>`;break;
-        default:r+=`<td data-label="${L}"><div contenteditable="true" data-f="${esc(c.id)}">${esc(t[c.id]||'')}</div></td>`;
+        default:r+=`<td data-label="${L}"><div contenteditable="${ce(c.id)}" data-f="${esc(c.id)}">${esc(t[c.id]||'')}</div></td>`;
       }
     });
     r+=`<td class="c-act"><div class="rowacts">${rowActions(t)}</div></td>`;
@@ -1120,9 +1292,10 @@ function renderEmpty(){
   const e=$('#empty');e.hidden=false;
   const noTasks=!tasks.filter(t=>!t.deleted).length;
   if(mode==='cloud'&&!cloud.loaded&&noTasks){e.innerHTML=`<h3>Loading…</h3><p>Fetching your register from the cloud.</p>`;return;}
+  if(noTasks&&ui.filter!=='trash'&&!can('edit')){e.innerHTML=`<h3>No tasks to show</h3><p>${role()==='assignee'?'Tasks assigned to you in this register will appear here.':'This register has no tasks yet.'}</p>`;return;}
   if(noTasks&&ui.filter!=='trash'){
     e.innerHTML=`<h3>Your task register is empty</h3><p>Add your first task, bring tasks in from a Word daily update, or restore a backup from another device.</p>
-    <div class="actions"><button class="btn primary" data-empty="add">${icon('plus')}Add task</button><button class="btn" data-empty="import">${icon('upload')}Import from Word</button><button class="btn" data-empty="restore">${icon('db')}Restore backup</button><button class="btn ghost" data-empty="sample">Load 3 example tasks</button></div>`;
+    <div class="actions"><button class="btn primary" data-empty="add">${icon('plus')}Add task</button><button class="btn" data-empty="import">${icon('upload')}Import from Word</button><button class="btn" data-empty="restore">${icon('db')}Restore backup</button>${can('setup')?`<button class="btn" data-empty="setup">${icon('gear')}Open Setup</button>`:''}<button class="btn ghost" data-empty="sample">Load 3 example tasks</button></div>`;
     return;
   }
   const filtered=($('#search').value||'').trim()||ui.cat!=='ALL'||ui.quick;
@@ -1132,18 +1305,20 @@ function renderEmpty(){
 
 /* ---------- Adaptive bulk toolbar ---------- */
 const BULK_BY_TAB={
-  active:[['mv:complete','check','Complete'],['mv:snooze','snooze','Snooze'],['wa','msg','WhatsApp'],['trash','trash','Trash']],
-  completed:[['mv:reopen','undo','Return to Active'],['mv:archive','archive','Archive'],['wa','msg','WhatsApp'],['trash','trash','Trash']],
-  snoozed:[['mv:reactivate','play','Reactivate'],['wa','msg','WhatsApp'],['trash','trash','Trash']],
-  archived:[['mv:unarchive','undo','Restore to Completed'],['wa','msg','WhatsApp'],['trash','trash','Trash']],
-  all:[['moveto','',''],['wa','msg','WhatsApp'],['trash','trash','Trash']],
+  active:[['mv:complete','check','Complete'],['mv:snooze','snooze','Snooze'],['wa','msg','WhatsApp'],['email','mail','Email'],['trash','trash','Trash']],
+  completed:[['mv:reopen','undo','Return to Active'],['mv:archive','archive','Archive'],['wa','msg','WhatsApp'],['email','mail','Email'],['trash','trash','Trash']],
+  snoozed:[['mv:reactivate','play','Reactivate'],['wa','msg','WhatsApp'],['email','mail','Email'],['trash','trash','Trash']],
+  archived:[['mv:unarchive','undo','Restore to Completed'],['wa','msg','WhatsApp'],['email','mail','Email'],['trash','trash','Trash']],
+  all:[['moveto','',''],['wa','msg','WhatsApp'],['email','mail','Email'],['trash','trash','Trash']],
   trash:[['restore','undo','Restore'],['purge','trash','Delete forever']]
 };
 function renderBulk(list){
   const n=list.filter(t=>ui.selected.has(t.id)).length;
   $('#selInfo').textContent=n+' selected';
   const tab=ui.quick?'active':ui.filter;
-  $('#bulkActs').innerHTML=(BULK_BY_TAB[tab]||[]).map(([a,ic,l])=>{
+  const r=role();
+  const allowed=([a])=>r==='owner'||(r==='editor'&&a!=='purge')||(r==='assignee'&&(a==='mv:complete'||a==='mv:reopen'));
+  $('#bulkActs').innerHTML=(BULK_BY_TAB[tab]||[]).filter(allowed).map(([a,ic,l])=>{
     if(a==='moveto')return `<select class="sel" id="bulkMoveTo" aria-label="Move selected to" ${n?'':'disabled'}><option value="">Move to…</option><option value="active">Active</option><option value="completed">Completed</option><option value="snoozed">Snooze</option><option value="archived">Archive</option></select>`;
     const danger=a==='trash'||a==='purge';
     return `<button class="btn${danger?' danger':''}" data-bulk="${a}" ${n?'':'disabled'} title="${esc(l)} selected"><svg class="i"><use href="#i-${ic}"/></svg><span class="lbl-hide">${esc(l)}</span></button>`;
@@ -1160,9 +1335,18 @@ function bindTable(){
   tb.addEventListener('focusout',e=>{
     const el=e.target;if(!el.isContentEditable)return;
     const t=rowTask(el);if(!t)return;
+    if(!canField(el.dataset.f))return;
     let f=el.dataset.f;let v=el.innerText.replace(/ /g,' ').replace(/\n{3,}/g,'\n\n').trim();
     if(f!=='comments')v=v.replace(/\s*\n\s*/g,' ');
-    if(f==='ser')f=SER_KEY[stageOf(t)];
+    if(f==='ser'){
+      const st=stageOf(t);f=SER_KEY[st];
+      if(v&&String(t[f]||'')!==v&&!serFree(st,v,t)){
+        el.textContent=String(t[f]||'');
+        toast(`${SER_PREFIX[st]}${v} is already used in ${tabName(st)}. Pick a free number, or use Renumber this tab.`);
+        setTimeout(()=>{if(pendingRender&&!isEditingInline())renderAll();},0);
+        return;
+      }
+    }
     if(String(t[f]||'')!==v){t[f]=v;saveTask(t);}
     setTimeout(()=>{if(pendingRender&&!isEditingInline())renderAll();},0);
   });
@@ -1175,6 +1359,7 @@ function bindTable(){
     const el=e.target;const t=rowTask(el);if(!t)return;
     if(el.classList.contains('rowchk')){el.checked?ui.selected.add(t.id):ui.selected.delete(t.id);renderTable();return;}
     const f=el.dataset.f;if(!f)return;
+    if(!canField(f==='assignedStatus'?'assignee':f)){renderAll();return;}
     if(f==='status'){
       const before=stageOf(t),snap=snapshotOf([t]);
       setStatus(t,el.value);saveTask(t);
@@ -1201,6 +1386,7 @@ function bindTable(){
     else if(a==='restore')restoreFromTrash([t]);
     else if(a==='purge')purgeTasks([t]);
     else if(a==='wa')quickWhatsApp(t,b);
+    else if(a==='email')openComposer([t],{channel:'email'});
   });
 }
 
@@ -1235,7 +1421,8 @@ async function bulkMove(list,pick,verb,why,isSnooze){
 }
 function bulkAction(a,list){
   if(a.startsWith('mv:')){const m=a.slice(3);return bulkMove(list,t=>canMove(t,m)?m:null,MOVES[m].done,MOVES[m].why,m==='snooze');}
-  if(a==='wa')return bulkWhatsApp(list);
+  if(a==='wa')return bulkWhatsApp(list,null,'wa');
+  if(a==='email')return bulkWhatsApp(list,null,'email');
   if(a==='trash')return trashTasks(list);
   if(a==='restore')return restoreFromTrash(list);
   if(a==='purge')return purgeTasks(list);
@@ -1270,11 +1457,12 @@ function nextWeekday(dow){const d=new Date();d.setHours(12,0,0,0);const n=((dow-
 function plusMonths(m){const d=new Date();d.setHours(12,0,0,0);const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return localYMD(d);}
 // Snooze details: reason and optional automatic wake-up date (one task or many)
 function askSnoozeReason(list){
+  if(!can('edit'))return;
   list=list.filter(t=>stageOf(t)==='snoozed');if(!list.length)return;
   const one=list.length===1?list[0]:null;
   const chips=[['Tomorrow',addDaysYMD(1)],['Next Monday',nextWeekday(1)],['In 1 week',addDaysYMD(7)],['In 2 weeks',addDaysYMD(14)],['In 1 month',plusMonths(1)]];
   const d=openDlg({title:list.length>1?`Snooze details (${list.length} tasks)`:'Snooze details',body:`
-    <div class="field"><label for="szR">Why is this set aside? (optional)</label><input id="szR" value="${esc(one?one.snoozeReason||'':'')}" placeholder="e.g. Awaiting reply from Div HQ"></div>
+    <div class="field"><label for="szR">Why is this set aside? (optional)</label><input id="szR" value="${esc(one?one.snoozeReason||'':'')}" placeholder="e.g. Awaiting a reply from the supplier"></div>
     <div class="field"><label for="szU">Reactivate automatically on (optional)</label><input id="szU" type="date" min="${addDaysYMD(1)}" value="${esc(one?one.snoozeUntil||'':'')}">
       <div class="ph-list">${chips.map(([l,v])=>`<button class="ph" data-wake="${v}">${l}</button>`).join('')}<button class="ph" data-wake="">No date (manual)</button></div>
       <p class="hint">On that date the task moves back to Active by itself, with its serial and details intact. It happens as soon as the app is open on any of your devices that day.</p></div>`,
@@ -1294,6 +1482,7 @@ let waking=false;
 function wakeDueTasks(){
   if(waking)return;
   if(mode==='cloud'&&!cloud.loaded)return; // wait for fresh cloud data before changing anything
+  if(!can('edit'))return; // only Owners and Editors move tasks; others see the result when it syncs
   const today=addDaysYMD(0);
   const due=tasks.filter(t=>inStage(t,'snoozed')&&t.snoozeUntil&&t.snoozeUntil<=today);
   if(!due.length)return;
@@ -1340,23 +1529,26 @@ function toast(msg,acts){
 /* ================= Task dialog ================= */
 function nextSer(){return nextSerIn('active');}
 function historyText(h){
-  const names={created:'Entered',complete:'Completed',reopen:'Returned to Active',snooze:'Snoozed',reactivate:'Reactivated',archive:'Archived',unarchive:'Restored to Completed',trashed:'Moved to Trash',restored:'Restored from Trash',whatsapp:'WhatsApp opened',imported:'Imported'};
+  const names={created:'Entered',complete:'Completed',reopen:'Returned to Active',snooze:'Snoozed',reactivate:'Reactivated',archive:'Archived',unarchive:'Restored to Completed',trashed:'Moved to Trash',restored:'Restored from Trash',whatsapp:'WhatsApp opened',email:'Email app opened',emailsent:'Email sent',imported:'Imported'};
   let s=names[h.ev]||h.ev;
   if(h.ser&&h.newSer&&h.ser!==h.newSer)s+=` (${h.ser} → ${h.newSer})`;else if(h.newSer)s+=` (${h.newSer})`;else if(h.ser)s+=` (was ${h.ser})`;
-  if(h.to&&h.ev==='whatsapp')s+=' · '+h.to;
-  if(h.type&&h.ev==='whatsapp')s+=' · '+(WA_TYPES[h.type]||h.type);
+  const msgEv=['whatsapp','email','emailsent'].includes(h.ev);
+  if(h.to&&msgEv)s+=' · '+h.to;
+  if(h.type&&msgEv)s+=' · '+(WA_TYPES[h.type]||h.type);
   if(h.ev==='reactivate'&&h.auto)s+=' automatically (wake-up date)';
   if(h.until&&h.ev==='snooze')s+=' · until '+fmtDate(h.until);
   if(h.reason)s+=' · '+h.reason;
   if(h.by)s+=' · by '+h.by;
   return s;
 }
-function openTaskDlg(t){
-  const isNew=!t;t=t||normTask({ser:nextSer(),cat:ui.cat!=='ALL'?ui.cat:(settings.categories.includes('Review')?'Review':settings.categories[0])});
+function openTaskDlg(t,preset){
+  if(!t&&!can('edit')){toast('Your role in this register cannot add tasks');return;}
+  const isNew=!t;t=t||normTask(Object.assign({ser:nextSer(),cat:ui.cat!=='ALL'?ui.cat:(settings.categories.includes(FALLBACK_CAT)?FALLBACK_CAT:settings.categories[0])},preset||{}));
+  const full=can('edit'),limited=!full&&can('status');
   const st=isNew?'active':stageOf(t);
   const customs=customCols();
   const serLbl={active:'Serial (Active)',completed:'Serial (Completed)',snoozed:'Snooze no.',archived:'Archive no.'}[st];
-  const meta=[['Entered',fmtStamp(t.createdAt)||'Not recorded (older task)'],['Last updated',fmtStamp(t.updatedAt)],['Completed',st==='completed'||st==='archived'?fmtStamp(t.completedAt):''],['Snoozed',st==='snoozed'?fmtStamp(t.snoozedAt)+(t.snoozedBy?' by '+t.snoozedBy:''):''],['Wakes up',st==='snoozed'&&t.snoozeUntil?fmtDate(t.snoozeUntil):''],['Archived',st==='archived'?fmtStamp(t.archivedAt):''],['Original serial',(st==='snoozed'&&t.snoozedFromSer)?t.snoozedFromSer:(st==='archived'&&t.archivedFromSer)?t.archivedFromSer:''],['Last WhatsApp',t.lastWaAt?fmtStamp(t.lastWaAt):'']].filter(x=>x[1]);
+  const meta=[['Entered',fmtStamp(t.createdAt)||'Not recorded (older task)'],['Last updated',fmtStamp(t.updatedAt)],['Completed',st==='completed'||st==='archived'?fmtStamp(t.completedAt):''],['Snoozed',st==='snoozed'?fmtStamp(t.snoozedAt)+(t.snoozedBy?' by '+t.snoozedBy:''):''],['Wakes up',st==='snoozed'&&t.snoozeUntil?fmtDate(t.snoozeUntil):''],['Archived',st==='archived'?fmtStamp(t.archivedAt):''],['Original serial',(st==='snoozed'&&t.snoozedFromSer)?t.snoozedFromSer:(st==='archived'&&t.archivedFromSer)?t.archivedFromSer:''],['Last WhatsApp',t.lastWaAt?fmtStamp(t.lastWaAt):''],['Last email',t.lastEmailAt?fmtStamp(t.lastEmailAt):''],['Updated by',t.updatedBy||''],['Assignee email',t.assigneeEmail||'']].filter(x=>x[1]);
   const hist=(t.history||[]).slice().reverse();
   const body=`
   ${!isNew?`<div class="stage-line"><span class="stg stg-${st}">${STAGE_LABEL[st]}</span>${st==='archived'?'<span class="hint">Archived tasks stay completed. Use “Restore to Completed” to change their status.</span>':''}</div>`:''}
@@ -1370,26 +1562,33 @@ function openTaskDlg(t){
     <input id="fTime" type="time" value="${esc(t.targetTime||'')}" ${t.targetTime?'':'hidden'} aria-label="Target time">
     <span class="hint" id="fTimeHint">${t.targetTime?'':'All-day task (no time).'}</span>
   </div>
-  <div class="field"><label for="fSubj">Subject</label><input id="fSubj" value="${esc(t.subj)}" placeholder="Short tagline, e.g. Monthly supplies order" style="font-weight:600"></div>
-  <div class="field"><label for="fCom">Gist / staff comments</label><textarea id="fCom" rows="5" placeholder="One point per line. Bullets are added on export.">${esc(t.comments)}</textarea><p class="hint">Each line becomes a bullet in the Word export.</p></div>
+  <div class="field"><div class="lblrow"><label for="fSubj">Subject</label>${micBtn('fSubj')}</div><input id="fSubj" value="${esc(t.subj)}" placeholder="Short tagline, e.g. Monthly supplies order" style="font-weight:600"></div>
+  <div class="field"><div class="lblrow"><label for="fCom">Gist / staff comments</label>${micBtn('fCom')}</div><textarea id="fCom" rows="5" placeholder="One point per line. Bullets are added on export.">${esc(t.comments)}</textarea><p class="hint">Each line becomes a bullet in the Word export.</p></div>
   <div class="fgrid two">
     <div class="field"><label for="fAs">Assignment</label><select id="fAs">${optList(['Unassigned','Assigned'],t.assignedStatus)}</select></div>
-    <div class="field"><label for="fAssignee">Assignee</label><input id="fAssignee" list="dlContacts2" value="${esc(t.assignee)}" placeholder="e.g. Office Assistant"><datalist id="dlContacts2">${settings.contacts.map(c=>`<option value="${esc(c.name)}"></option>`).join('')}</datalist></div>
-    <div class="field"><label for="fPrio">Action / priority</label><select id="fPrio">${PRIORITIES.map(p=>`<option value="${p}"${p===t.priority?' selected':''}>${{IMP:'IMP — Important',Pri:'Pri — Priority',Pending:'Pending',Routine:'Routine'}[p]}</option>`).join('')}</select></div>
-    <div class="field"><label for="fStatus">Status</label><select id="fStatus" ${st==='archived'?'disabled':''}>${optList(STATUSES,t.status)}</select></div>
+    <div class="field"><label for="fAssignee">Assignee</label><input id="fAssignee" list="dlContacts2" value="${esc(t.assignee)}" placeholder="e.g. Office Assistant"><p class="hint" id="fAsHint"></p><datalist id="dlContacts2">${settings.contacts.map(c=>`<option value="${esc(c.name)}"></option>`).join('')}</datalist></div>
+    <div class="field"><label for="fPrio">Action / priority</label><select id="fPrio">${prioList().concat(prioCodes().includes(t.priority)?[]:[{code:t.priority,label:''}]).map(p=>`<option value="${esc(p.code)}"${p.code===t.priority?' selected':''}>${esc(p.label&&p.label!==p.code?p.code+' — '+p.label:p.code)}</option>`).join('')}</select></div>
+    <div class="field"><label for="fStatus">Status</label><select id="fStatus" ${st==='archived'?'disabled':''}>${statusOptions(t.status,st==='snoozed')}</select></div>
   </div>
-  <div class="field"><label for="fRem">Remarks</label><input id="fRem" value="${esc(t.remarks)}" placeholder="e.g. Keep watch / follow the case"></div>
+  <div class="field"><div class="lblrow"><label for="fRem">Remarks</label>${micBtn('fRem')}</div><input id="fRem" value="${esc(t.remarks)}" placeholder="e.g. Keep watch / follow the case"></div>
   ${st==='snoozed'?`<div class="fgrid two"><div class="field"><label for="fSzR">Snooze reason (optional)</label><input id="fSzR" value="${esc(t.snoozeReason||'')}" placeholder="Why this is set aside"></div><div class="field"><label for="fSzU">Reactivate automatically on</label><input id="fSzU" type="date" min="${addDaysYMD(1)}" value="${esc(t.snoozeUntil||'')}"><p class="hint">Leave blank to reactivate manually.</p></div></div>`:''}
   ${customs.map(c=>`<div class="field"><label for="fc_${esc(c.id)}">${esc(c.label)}</label><input id="fc_${esc(c.id)}" data-cid="${esc(c.id)}" value="${esc(t[c.id]||'')}"></div>`).join('')}
   ${t.targetDate?`<p class="hint">${icon('cal')} <a href="${esc(gcalLink(t))}" target="_blank" rel="noopener">Add a reminder to Google Calendar</a></p>`:''}
   ${!isNew?`<div class="meta">${meta.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
   ${hist.length?`<details class="hist"><summary>History (${hist.length})</summary><ol>${hist.map(h=>`<li><span class="num">${esc(fmtStamp(h.at))}</span> ${esc(historyText(h))}</li>`).join('')}</ol></details>`:''}`:''}`;
   const lifeBtn=isNew?'':{active:['snooze','snooze','Snooze'],completed:['archive','archive','Archive'],snoozed:['reactivate','play','Reactivate'],archived:['unarchive','undo','Restore to Completed']}[st];
-  const d=openDlg({title:isNew?'Add task':(st==='archived'?'Archived task':'Edit task'),body,footer:`${!isNew&&st!=='archived'?`<button class="btn wa left" id="fWa">${icon('msg')}WhatsApp</button>`:''}${lifeBtn?`<button class="btn${st==='archived'?' left':''}" id="fLife">${icon(lifeBtn[1])}${lifeBtn[2]}</button>`:''}<button class="btn" data-close>Cancel</button><button class="btn primary" id="fSave">${isNew?'Add task':'Save changes'}</button>`});
+  const footer=full?`${!isNew&&st!=='archived'?`<button class="btn wa left" id="fWa">${icon('msg')}WhatsApp</button><button class="btn" id="fMail">${icon('mail')}Email</button>`:''}${lifeBtn?`<button class="btn${st==='archived'?' left':''}" id="fLife">${icon(lifeBtn[1])}${lifeBtn[2]}</button>`:''}<button class="btn" data-close>Cancel</button><button class="btn primary" id="fSave">${isNew?'Add task':'Save changes'}</button>`
+    :limited&&st!=='archived'?`<button class="btn" data-close>Cancel</button><button class="btn primary" id="fSave">Save status and remarks</button>`:`<button class="btn primary" data-close>Close</button>`;
+  const d=openDlg({title:isNew?'Add task':(!full?'Task details':st==='archived'?'Archived task':'Edit task'),body,footer});
+  if(!full){d.querySelectorAll('.body input,.body select,.body textarea').forEach(x=>{if(limited&&(x.id==='fStatus'||x.id==='fRem'))return;x.disabled=true;});d.querySelectorAll('.body .mic-btn').forEach(x=>{if(!(limited&&x.dataset.mic==='fRem'))x.remove();});}
+  bindMics(d);
   const as=d.querySelector('#fAs'),an=d.querySelector('#fAssignee'),ton=d.querySelector('#fTimeOn'),tin=d.querySelector('#fTime'),th=d.querySelector('#fTimeHint');
-  an.addEventListener('input',()=>{if(an.value.trim())as.value='Assigned';});
+  const asHint=()=>{const c=matchContact(an.value);d.querySelector('#fAsHint').textContent=an.value.trim()?(c?(c.email?'Email: '+c.email:'No email saved for '+c.name)+(c.phone?' · WhatsApp: '+c.phone:''):'Not in contacts'):'';};
+  asHint();
+  an.addEventListener('input',()=>{if(an.value.trim())as.value='Assigned';asHint();});
   ton.addEventListener('change',()=>{tin.hidden=!ton.checked;th.textContent=ton.checked?'':'All-day task (no time).';if(ton.checked&&!tin.value)tin.focus();});
   const collect=()=>{
+    if(!full){t.remarks=d.querySelector('#fRem').value.trim();const fs=d.querySelector('#fStatus');if(!fs.disabled)setStatus(t,fs.value);return;}
     const stage=isNew?'active':stageOf(t);
     const serIn=d.querySelector('#fSer').value.trim();
     t[SER_KEY[stage]]=serIn||nextSerIn(stage,t);
@@ -1403,10 +1602,13 @@ function openTaskDlg(t){
     d.querySelectorAll('[data-cid]').forEach(i=>t[i.dataset.cid]=i.value.trim());
     const fs=d.querySelector('#fStatus');if(!fs.disabled)setStatus(t,fs.value);
   };
-  d.querySelector('#fSave').onclick=()=>{
+  const sv=d.querySelector('#fSave');if(sv)sv.onclick=()=>{
+    if(!full){const before=stageOf(t);collect();saveTask(t);d._close();renderAll();toast(stageOf(t)!==before?`Saved · moved to ${tabName(stageOf(t))}`:'Changes saved');return;}
     if(!d.querySelector('#fSubj').value.trim()){d.querySelector('#fSubj').focus();toast('Add a subject first');return;}
     if(ton.checked&&!d.querySelector('#fDate').value){toast('Pick a target date before setting a time');return;}
     const before=isNew?'active':stageOf(t);
+    const serIn=d.querySelector('#fSer').value.trim();
+    if(serIn&&serIn!==(isNew?'':dispSer(t))&&!serFree(before,serIn,t)){d.querySelector('#fSer').focus();toast(`${SER_PREFIX[before]}${serIn} is already used in ${tabName(before)}. Pick a free number.`);return;}
     collect();
     if(isNew){t.createdAt=Date.now();logEv(t,'created',{newSer:serLabel(t),by:who()||undefined});tasks.push(t);}
     saveTask(t);d._close();renderAll();
@@ -1415,6 +1617,7 @@ function openTaskDlg(t){
   };
   const life=d.querySelector('#fLife');if(life)life.onclick=()=>{collect();saveTask(t);d._close();singleMove(t,lifeBtn[0]);};
   const wa=d.querySelector('#fWa');if(wa)wa.onclick=()=>{collect();saveTask(t);d._close();renderAll();openComposer([t],{});};
+  const ml=d.querySelector('#fMail');if(ml)ml.onclick=()=>{collect();saveTask(t);d._close();renderAll();openComposer([t],{channel:'email'});};
 }
 
 /* ================= Columns / categories / contacts ================= */
@@ -1473,20 +1676,23 @@ function matchContact(name){
   const n=String(name||'').toLowerCase().trim();if(!n)return null;
   return settings.contacts.find(c=>String(c.name||'').toLowerCase().trim()===n)||settings.contacts.find(c=>{const cn=String(c.name||'').toLowerCase().trim();return cn&&(cn.includes(n)||n.includes(cn));})||null;
 }
+// Keeps each task's assigneeEmail in step with the contact list (used by Assignee-only members and reminders)
+function emailForAssignee(t){if(!t||t.assignedStatus!=='Assigned'||!t.assignee)return '';const c=matchContact(t.assignee);return c&&c.email?String(c.email).toLowerCase().trim():'';}
+function syncAssigneeEmails(){if(!can('edit'))return 0;let n=0;tasks.forEach(t=>{const e=emailForAssignee(t);if((t.assigneeEmail||'')!==e){saveTask(t);n++;}});if(n)renderAll();return n;}
 function openContactsDlg(){
   let list=plain(settings.contacts);
   const names=[...new Set(tasks.filter(t=>!t.deleted&&t.assignee).map(t=>t.assignee.trim()))].filter(n=>!list.some(c=>String(c.name||'').toLowerCase()===n.toLowerCase()));
   const d=openDlg({title:'Assignee contacts',body:'',footer:`<button class="btn ghost left" id="ctTpl">${icon('msg')}Default templates</button><button class="btn" data-close>Cancel</button><button class="btn primary" id="ctSave">Save contacts</button>`});
   const body=d.querySelector('.body');
-  const draw=()=>{body.innerHTML=`<p class="hint">Save each assignee's WhatsApp number once. Numbers starting with 0 get the country code below, so 0300 1234567 becomes +92 300 1234567. Use “Template” to give someone their own message wording.</p>
+  const draw=()=>{body.innerHTML=`<p class="hint">Save each assignee's WhatsApp number and email once. Numbers starting with 0 get the country code below (for example 0300 1234567 becomes +${esc(settings.countryCode||'92')} 300 1234567). The email is used for the Email button, automatic emails and daily reminders, and it lets an Assignee-only member of a shared register see the tasks assigned to them. Use “Template” to give someone their own message wording.</p>
     <div class="row"><span class="lbl">Country code</span><input id="ctCC" value="${esc(settings.countryCode)}" style="max-width:90px;flex:0" inputmode="numeric"></div>
-    <div class="list">${list.map((c,i)=>`<div class="li ct-row"><input type="text" data-i="${i}" data-k="name" value="${esc(c.name)}" placeholder="Name / appointment"><input type="tel" data-i="${i}" data-k="phone" value="${esc(c.phone)}" placeholder="03xx xxxxxxx"><button class="btn ghost ct-tpl" data-tpl="${i}" title="Message template for this person">${c.tplMode==='custom'?'Custom':'Default'} template</button><button class="btn ghost icon danger" data-del="${i}" title="Remove">${icon('trash')}</button></div>`).join('')||'<p class="hint">No contacts yet.</p>'}</div>
+    <div class="list">${list.map((c,i)=>`<div class="li ct-row"><input type="text" data-i="${i}" data-k="name" value="${esc(c.name)}" placeholder="Name / appointment"><input type="tel" data-i="${i}" data-k="phone" value="${esc(c.phone)}" placeholder="WhatsApp number"><input type="email" data-i="${i}" data-k="email" value="${esc(c.email||'')}" placeholder="Email (for email and reminders)"><button class="btn ghost ct-tpl" data-tpl="${i}" title="Message template for this person">${c.tplMode==='custom'?'Custom':'Default'} template</button><button class="btn ghost icon danger" data-del="${i}" title="Remove">${icon('trash')}</button></div>`).join('')||'<p class="hint">No contacts yet.</p>'}</div>
     <div class="row"><button class="btn" id="ctAdd">${icon('plus')}Add contact</button>${names.length?`<span class="hint">From your tasks:</span>${names.slice(0,8).map(n=>`<button class="btn ghost" data-quick="${esc(n)}">+ ${esc(n)}</button>`).join('')}`:''}</div>`;};
   const sync=()=>body.querySelectorAll('[data-k]').forEach(i=>list[i.dataset.i][i.dataset.k]=i.value.trim());
-  const commit=()=>{sync();settings.countryCode=(body.querySelector('#ctCC').value||'92').replace(/\D/g,'')||'92';settings.contacts=list.filter(c=>c.name||c.phone);saveSettings();};
+  const commit=()=>{sync();settings.countryCode=(body.querySelector('#ctCC').value||'92').replace(/\D/g,'')||'92';list.forEach(c=>{c.email=String(c.email||'').trim().toLowerCase();});settings.contacts=list.filter(c=>c.name||c.phone||c.email);saveSettings();syncAssigneeEmails();};
   draw();
   body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sync();
-    if(b.id==='ctAdd')list.push({id:uidGen(),name:'',phone:''});
+    if(b.id==='ctAdd')list.push({id:uidGen(),name:'',phone:'',email:''});
     else if(b.dataset.del)list.splice(+b.dataset.del,1);
     else if(b.dataset.quick){list.push({id:uidGen(),name:b.dataset.quick,phone:''});names.splice(names.indexOf(b.dataset.quick),1);}
     else if(b.dataset.tpl){const c=list[+b.dataset.tpl];if(!c.name){toast('Enter a name first');return;}commit();d._close();openTemplatesDlg(c.id);return;}
@@ -1500,20 +1706,20 @@ function openContactsDlg(){
 /* ================= WhatsApp ================= */
 // Browser limitation: wa.me links open a chat with the message filled in; the user still presses Send.
 // Nothing here ever reports a message as "sent".
-const WA_VARS=[['name','Recipient name, or their “Address as” text'],['subj','Subject'],['comments','Gist / staff comments (several lines become bullets)'],['ser','Serial in its register'],['cat','Category'],['action','Action code, e.g. IMP'],['priority','Priority in words'],['status','Status'],['targetDate','Target date'],['targetTime','Target time (blank for all-day tasks)'],['due','e.g. “overdue by 2 days”'],['remarks','Remarks'],['assignee','Assignee'],['created','Date entered'],['completedOn','Date completed'],['n','Task number, e.g. 1.'],['count','Number of tasks in the message'],['signature','Your signature'],['today','Today’s date']];
+const WA_VARS=[['name','Recipient name, or their “Address as” text'],['subj','Subject'],['comments','Gist / staff comments (several lines become bullets)'],['ser','Serial in its register'],['cat','Category'],['action','Action code, e.g. IMP'],['priority','Priority in words'],['status','Status'],['targetDate','Target date'],['targetTime','Target time (blank for all-day tasks)'],['due','e.g. “overdue by 2 days”'],['remarks','Remarks'],['assignee','Assignee'],['created','Date entered'],['completedOn','Date completed'],['n','Task number, e.g. 1.'],['count','Number of tasks in the message'],['more','“(+2 more)” when there are several tasks (subject line)'],['signature','Your signature'],['today','Today’s date']];
 function contactFor(t){return t.assignedStatus==='Assigned'&&t.assignee?matchContact(t.assignee):null;}
 function isCustom(c){return !!(c&&c.tplMode==='custom');}
 function effTpl(type,contact){
   const g=(settings.wa.templates||{})[type]||defaultWaTemplates()[type];
   const o=(isCustom(contact)&&contact.tpl&&contact.tpl[type])||{};
-  return {intro:o.intro||g.intro,item:o.item||g.item,closing:o.closing||g.closing,custom:!!(o.intro||o.item||o.closing)};
+  return {subject:o.subject||g.subject||defaultWaTemplates()[type].subject,intro:o.intro||g.intro,item:o.item||g.item,closing:o.closing||g.closing,custom:!!(o.subject||o.intro||o.item||o.closing)};
 }
 function waSignature(contact){return (isCustom(contact)&&contact.signature)||settings.wa.signature||'';}
-function greetName(contact,fallback){return (contact&&(contact.greet||contact.name))||fallback||'Sir';}
+function greetName(contact,fallback){return (contact&&(contact.greet||contact.name))||fallback||settings.greetFallback||'Sir';}
 function shortDates(){return settings.wa.dateFmt==='short';}
 function taskVars(t){
   const c=String(t.comments||'').split('\n').map(s=>s.trim().replace(/^[•\-]\s*/,'')).filter(Boolean);
-  const v={subj:t.subj||'',comments:c.length>1?'\n'+c.map(s=>'• '+s).join('\n'):(c[0]||''),ser:serLabel(t),cat:t.cat||'',action:t.priority||'',priority:PRIO_LONG[t.priority]||t.priority||'',status:statusLabel(t),
+  const v={subj:t.subj||'',comments:c.length>1?'\n'+c.map(s=>'• '+s).join('\n'):(c[0]||''),ser:serLabel(t),cat:t.cat||'',action:t.priority||'',priority:prioLong(t.priority),status:statusLabel(t),
     targetDate:t.targetDate?fmtDate(t.targetDate,shortDates()):'',targetTime:t.targetTime||'',due:dueWords(t),remarks:t.remarks||'',assignee:assigneeName(t),
     created:t.createdAt?fmtDate(localYMD(new Date(t.createdAt)),shortDates()):'',completedOn:tsOf(t.completedAt)?fmtDate(localYMD(new Date(tsOf(t.completedAt))),shortDates()):''};
   customCols().forEach(col=>v[col.id]=t[col.id]||'');
@@ -1526,7 +1732,7 @@ function fillBlock(tpl,vars){
   String(tpl||'').split('\n').forEach(line=>{
     const keys=[...line.matchAll(/\{(\w+)\}/g)].map(m=>m[1]);
     if(keys.length&&!keys.some(has))return;
-    out.push(line.replace(/\{(\w+)\}/g,(m,k)=>has(k)?String(vars[k]):'').replace(/\(\s*\)/g,'').replace(/^ +/,'').split('\n').map(x=>x.replace(/[ \t]+$/,'')).join('\n'));
+    out.push(line.replace(/\{(\w+)\}/g,(m,k)=>has(k)?String(vars[k]):'').replace(/\(\s*\)/g,'').replace(/(\S) {2,}/g,'$1 ').replace(/^ +/,'').split('\n').map(x=>x.replace(/[ \t]+$/,'')).join('\n'));
   });
   return out.join('\n');
 }
@@ -1541,7 +1747,7 @@ function buildMessage(list,type,contact,fallbackName){
 function autoType(list){
   if(list.length&&list.every(isOverdue))return 'overdue';
   if(list.length&&list.every(t=>['completed','archived'].includes(stageOf(t))))return 'completion';
-  if(list.some(t=>t.lastWaAt))return 'followup';
+  if(list.some(t=>t.lastWaAt||t.lastEmailAt))return 'followup';
   return 'assign';
 }
 function waUrl(phone,text){return 'https://wa.me/'+(phone||'')+'?text='+encodeURIComponent(text);}
@@ -1561,78 +1767,161 @@ function quickWhatsApp(t){
   toast(`WhatsApp opened for ${c.name} (${WA_TYPES[type]}). Press Send in WhatsApp.`,[{label:'Edit message',fn:()=>openComposer([t],{contact:c,type})}]);
 }
 
-// Composer: preview, edit and open one message for one recipient
+/* ---------- Email ---------- */
+function emailText(text){return String(text||'').replace(/\*([^*\n]+)\*/g,'$1').replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g,'$1$2');}
+function buildSubject(list,type,contact,fallbackName){
+  const tpl=effTpl(type,contact);
+  const v=Object.assign({},taskVars(list[0]||{}),{name:greetName(contact,fallbackName),count:String(list.length),more:list.length>1?` (+${list.length-1} more)`:'',today:fmtDate(localYMD(new Date()),shortDates())});
+  return emailText(fillBlock(tpl.subject||defaultWaTemplates()[type].subject,v)).replace(/\s+/g,' ').trim()||WA_TYPES[type];
+}
+function mailtoUrl(to,subject,body){return 'mailto:'+encodeURIComponent(to||'').replace(/%40/g,'@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}
+function openMail(url){const a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return true;}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||'').trim());}
+// Automatic sending: EmailJS (from the browser) or the Firebase Trigger Email extension (server)
+function autoEmailMethod(){
+  const m=(settings.email||{}).method;
+  if(m==='emailjs'){const j=settings.email.emailjs||{};return j.serviceId&&j.templateId&&j.publicKey?'emailjs':'';}
+  if(m==='server')return (mode==='cloud'&&cloud.kind==='firebase'&&cloud.mailAllowed)?'server':'';
+  return '';
+}
+async function sendEmailAuto(to,toName,subject,text){
+  const m=autoEmailMethod();if(!m)throw new Error('Automatic email is not set up');
+  const em=settings.email||{};
+  if(m==='emailjs'){
+    const j=em.emailjs;
+    const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:j.serviceId,template_id:j.templateId,user_id:j.publicKey,template_params:{to_email:to,to_name:toName||'',subject,message:text,from_name:em.fromName||settings.wa.signature||'',reply_to:em.replyTo||who()||''}})});
+    if(!r.ok)throw new Error('EmailJS: '+(await r.text().catch(()=>r.status)));
+    return;
+  }
+  const doc={to:[to],message:{subject,text},registerId:regKey(),by:cloud.uid,createdAt:Date.now()};
+  if(em.replyTo||who())doc.replyTo=em.replyTo||who();
+  await cloud.fs.col('mail').add(doc);
+}
+function markSent(list,type,channel,toName,auto){
+  const now=new Date().toISOString();
+  list.forEach(t=>{
+    if(channel==='email'){t.lastEmailAt=now;t.lastEmailType=type;}else{t.lastWaAt=now;t.lastWaType=type;}
+    logEv(t,channel==='email'?(auto?'emailsent':'email'):'whatsapp',{type,to:toName||undefined});saveTask(t);
+  });
+}
+function markWa(list,type,toName){markSent(list,type,'wa',toName);}
+
+// Composer: preview, edit and open one message for one recipient, by WhatsApp or email
 function openComposer(list,opts){
   opts=opts||{};
   if(!list.length){toast('Select at least one task');return;}
+  if(!can('send')){toast('Your role in this register cannot send messages');return;}
   const names=[...new Set(list.map(assigneeName).filter(Boolean))];
   let contact=opts.contact!==undefined?opts.contact:(names.length===1?matchContact(names[0]):null);
   const fallback=opts.name||names[0]||'';
-  const d=openDlg({title:list.length>1?`WhatsApp · ${list.length} tasks`:'WhatsApp message',body:`
+  let channel=opts.channel==='email'?'email':'wa';
+  const d=openDlg({title:list.length>1?`Message · ${list.length} tasks`:'Message',body:`
     ${opts.note?`<div class="note">${esc(opts.note)}</div>`:''}
-    ${names.length>1?`<div class="note warn"><b>Mixed assignees.</b> These tasks belong to ${names.length} people (${esc(names.join(', '))}). The recipient will see all of them. Use the bulk WhatsApp button to send each person only their own tasks.</div>`:''}
+    ${names.length>1?`<div class="note warn"><b>Mixed assignees.</b> These tasks belong to ${names.length} people (${esc(names.join(', '))}). The recipient will see all of them. Use the bulk WhatsApp or Email button to send each person only their own tasks.</div>`:''}
     <div class="fgrid two">
-      <div class="field"><label for="waTo">Send to</label><select id="waTo"><option value="">Other number…</option>${settings.contacts.map(c=>`<option value="${esc(c.id)}"${contact&&contact.id===c.id?' selected':''}>${esc(c.name)}${c.phone?' · '+esc(c.phone):' · no number'}</option>`).join('')}</select></div>
-      <div class="field"><label for="waNum">WhatsApp number</label><input id="waNum" type="tel" value="${esc(contact?contact.phone||'':'')}" placeholder="03xx xxxxxxx"></div>
+      <div class="field"><label for="waCh">Send by</label><select id="waCh"><option value="wa">WhatsApp</option><option value="email"${channel==='email'?' selected':''}>Email</option></select></div>
       <div class="field"><label for="waType">Message type</label><select id="waType">${Object.entries(WA_TYPES).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
+      <div class="field"><label for="waTo">Send to</label><select id="waTo"><option value="">Other…</option>${settings.contacts.map(c=>`<option value="${esc(c.id)}"${contact&&contact.id===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field" id="waNumF"><label for="waNum">WhatsApp number</label><input id="waNum" type="tel" value="${esc(contact?contact.phone||'':'')}" placeholder="e.g. 0300 1234567"></div>
+      <div class="field" id="waMailF"><label for="waMail">Email address</label><input id="waMail" type="email" value="${esc(contact?contact.email||'':'')}" placeholder="name@example.com"></div>
       <div class="field"><span class="lbl">Template</span><p class="hint" id="waSrc" style="margin-top:6px"></p></div>
     </div>
-    ${!contact&&fallback&&!matchContact(fallback)?`<div class="checks"><label><input type="checkbox" id="waSaveC" checked> Save this number for ${esc(fallback)}</label></div>`:''}
-    <div class="field"><label for="waMsg">Message (you can edit it before opening)</label><textarea id="waMsg" rows="12"></textarea></div>
-    <p class="hint">WhatsApp opens with this message filled in. It is not sent until you press Send in WhatsApp.</p>`,
-    footer:`<button class="btn left" id="waTplBtn">${icon('gear')}Templates</button><button class="btn" id="waCopy">${icon('copy')}Copy</button><button class="btn" data-close>Close</button><button class="btn wa" id="waGo">${icon('msg')}Open WhatsApp</button>`});
-  const msg=d.querySelector('#waMsg'),num=d.querySelector('#waNum'),go=d.querySelector('#waGo'),typeSel=d.querySelector('#waType'),to=d.querySelector('#waTo');
+    ${!contact&&fallback&&!matchContact(fallback)&&can('setup')?`<div class="checks"><label><input type="checkbox" id="waSaveC" checked> Save this number / email for ${esc(fallback)}</label></div>`:''}
+    <div class="field" id="waSubjF"><label for="waSubj">Subject</label><input id="waSubj"></div>
+    <div class="field"><label for="waMsg">Message (you can edit it before sending)</label><textarea id="waMsg" rows="12"></textarea></div>
+    <p class="hint" id="waNote"></p>`,
+    footer:`${can('setup')?`<button class="btn left" id="waTplBtn">${icon('gear')}Templates</button>`:''}<button class="btn" id="waCopy">${icon('copy')}Copy</button><button class="btn" data-close>Close</button><button class="btn" id="waAuto" hidden>${icon('mail')}Send now</button><button class="btn wa" id="waGo">${icon('msg')}Open WhatsApp</button>`});
+  const msg=d.querySelector('#waMsg'),num=d.querySelector('#waNum'),mail=d.querySelector('#waMail'),go=d.querySelector('#waGo'),auto=d.querySelector('#waAuto'),typeSel=d.querySelector('#waType'),to=d.querySelector('#waTo'),subj=d.querySelector('#waSubj'),ch=d.querySelector('#waCh');
   typeSel.value=opts.type||autoType(list);
   const rebuild=()=>{
     const tp=effTpl(typeSel.value,contact);
     d.querySelector('#waSrc').textContent=tp.custom?`Custom template for ${contact.name}`:'Global default template';
-    msg.value=buildMessage(list,typeSel.value,contact,fallback);
+    const text=buildMessage(list,typeSel.value,contact,fallback);
+    msg.value=channel==='email'?emailText(text):text;
+    subj.value=buildSubject(list,typeSel.value,contact,fallback);
   };
-  to.onchange=()=>{contact=settings.contacts.find(c=>c.id===to.value)||null;num.value=contact?contact.phone||'':'';rebuild();};
+  const layout=()=>{
+    const em=channel==='email';
+    d.querySelector('#waNumF').hidden=em;d.querySelector('#waMailF').hidden=!em;d.querySelector('#waSubjF').hidden=!em;
+    go.innerHTML=em?icon('mail')+'Open email app':icon('msg')+'Open WhatsApp';go.className='btn '+(em?'primary':'wa');
+    const am=autoEmailMethod();auto.hidden=!(em&&am);
+    d.querySelector('#waNote').textContent=em?(am?'“Send now” sends it straight away ('+(am==='server'?'through your Firebase mail server':'through EmailJS')+'). “Open email app” lets you check it and press Send yourself.':'Your email app opens with this message ready. It is not sent until you press Send there. Automatic sending can be set up in Setup → Email.'):'WhatsApp opens with this message filled in. It is not sent until you press Send in WhatsApp.';
+  };
+  to.onchange=()=>{contact=settings.contacts.find(c=>c.id===to.value)||null;num.value=contact?contact.phone||'':'';mail.value=contact?contact.email||'':'';rebuild();};
   typeSel.onchange=rebuild;
-  rebuild();
+  ch.onchange=()=>{channel=ch.value;rebuild();layout();};
+  rebuild();layout();
   const remember=()=>{
     const sc=d.querySelector('#waSaveC');
-    if(sc&&sc.checked&&num.value.trim()&&fallback&&!matchContact(fallback)){settings.contacts.push({id:uidGen(),name:fallback,phone:num.value.trim()});saveSettings();}
+    if(sc&&sc.checked&&(num.value.trim()||mail.value.trim())&&fallback&&!matchContact(fallback)){settings.contacts.push({id:uidGen(),name:fallback,phone:num.value.trim(),email:mail.value.trim().toLowerCase()});saveSettings();syncAssigneeEmails();}
   };
+  const toName=()=>contact?contact.name:fallback;
   go.onclick=()=>{
-    if(locked('c:'+list.map(t=>t.id).join(','))){toast('Already opened. Wait a moment before opening again.');return;}
-    const phone=normPhone(num.value);
+    if(locked('c:'+channel+':'+list.map(t=>t.id).join(','))){toast('Already opened. Wait a moment before opening again.');return;}
     remember();
+    if(channel==='email'){
+      const addr=mail.value.trim();
+      openMail(mailtoUrl(addr,subj.value,msg.value));
+      markSent(list,typeSel.value,'email',toName()||addr||'chosen in email app');
+      if(opts.onOpened)opts.onOpened('email');renderAll();toast('Email app opened. Press Send there.');return;
+    }
+    const phone=normPhone(num.value);
     if(!openWa(waUrl(phone,msg.value))){toast('Your browser blocked the new tab. Allow pop-ups for this site, or use Copy.');return;}
-    markWa(list,typeSel.value,contact?contact.name:(phone?'+'+phone:'chosen in WhatsApp'));
+    markSent(list,typeSel.value,'wa',contact?contact.name:(phone?'+'+phone:'chosen in WhatsApp'));
     go.innerHTML=icon('check')+'Opened';setTimeout(()=>{go.innerHTML=icon('msg')+'Open again';},2500);
-    if(opts.onOpened)opts.onOpened();
+    if(opts.onOpened)opts.onOpened('wa');
     renderAll();
     toast(phone?'WhatsApp opened. Press Send there to deliver it.':'WhatsApp opened. Pick the chat, then press Send.');
   };
-  d.querySelector('#waCopy').onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);toast('Message copied');}catch(e){msg.focus();msg.select();toast('Select all and copy the text');}};
-  d.querySelector('#waTplBtn').onclick=()=>{d._close();openTemplatesDlg(contact?contact.id:null);};
+  auto.onclick=async()=>{
+    const addr=mail.value.trim();
+    if(!validEmail(addr)){mail.focus();toast('Enter a valid email address');return;}
+    if(locked('auto:'+list.map(t=>t.id).join(','))){toast('Already sending. Wait a moment.');return;}
+    remember();auto.disabled=true;auto.innerHTML=icon('mail')+'Sending…';
+    try{await sendEmailAuto(addr,toName(),subj.value,msg.value);markSent(list,typeSel.value,'email',toName()||addr,true);if(opts.onOpened)opts.onOpened('emailsent');renderAll();d._close();toast(`Email sent to ${addr}`);}
+    catch(e){console.error(e);auto.disabled=false;auto.innerHTML=icon('mail')+'Send now';toast('Could not send: '+(e.message||'error')+'. Use “Open email app” instead.');}
+  };
+  d.querySelector('#waCopy').onclick=async()=>{const txt=(channel==='email'?subj.value+'\n\n':'')+msg.value;try{await navigator.clipboard.writeText(txt);toast('Message copied');}catch(e){msg.focus();msg.select();toast('Select all and copy the text');}};
+  const tb=d.querySelector('#waTplBtn');if(tb)tb.onclick=()=>{d._close();openTemplatesDlg(contact?contact.id:null);};
 }
 
 // Bulk: one message per assignee, so nobody sees another person's tasks
-function bulkWhatsApp(list,forceType){
+function bulkWhatsApp(list,forceType,channel){
   if(!list.length){toast('Select tasks first');return;}
+  if(!can('send')){toast('Your role in this register cannot send messages');return;}
+  channel=channel==='email'?'email':'wa';
   const groups=new Map();
   list.forEach(t=>{const n=assigneeName(t);const k=n?n.toLowerCase():'-';if(!groups.has(k))groups.set(k,{name:n,items:[]});groups.get(k).items.push(t);});
   const gs=[...groups.values()].sort((a,b)=>(a.name?0:1)-(b.name?0:1)||a.name.localeCompare(b.name));
-  if(gs.length===1&&gs[0].name){openComposer(gs[0].items,{contact:matchContact(gs[0].name),name:gs[0].name,type:forceType});return;}
-  const d=openDlg({title:`WhatsApp · ${gs.length} recipients`,wide:false,body:`
-    <p class="hint">Each person gets one message with only their own tasks. Browsers open one WhatsApp chat per click, so open them one at a time and press Send in each.</p>
-    <div class="list">${gs.map((g,i)=>{const c=g.name?matchContact(g.name):null,ph=c&&normPhone(c.phone);return `<div class="li wa-grp" data-g="${i}"><div style="flex:1;min-width:0"><b>${esc(g.name||'Unassigned tasks')}</b> <span class="tag">${plural(g.items.length,'task')}</span><div class="hint">${g.name?(ph?esc(c.phone):'No number saved'):'No assignee. Choose a recipient yourself.'}</div><div class="hint grp-subj">${esc(g.items.map(t=>t.subj).slice(0,3).join(' · '))}${g.items.length>3?' …':''}</div><div class="hint grp-state" id="gs${i}"></div></div><div class="grp-btns"><button class="btn" data-prev="${i}">Preview</button>${ph?`<button class="btn wa" data-open="${i}">${icon('msg')}Open</button>`:''}</div></div>`;}).join('')}</div>`,
-    footer:`<button class="btn" data-close>Done</button>`});
-  const mark=i=>{const el=d.querySelector('#gs'+i);if(el)el.textContent='Opened in WhatsApp at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. Press Send there.';};
+  if(gs.length===1&&gs[0].name){openComposer(gs[0].items,{contact:matchContact(gs[0].name),name:gs[0].name,type:forceType,channel});return;}
+  const am=autoEmailMethod();
+  const info=gs.map(g=>{const c=g.name?matchContact(g.name):null;return {c,ph:c&&normPhone(c.phone),em:c&&validEmail(c.email)?c.email:''};});
+  const nAuto=info.filter(x=>x.em).length;
+  const d=openDlg({title:`Send · ${gs.length} recipients`,body:`
+    <p class="hint">Each person gets one message with only their own tasks. Browsers open one WhatsApp chat or email per click, so open them one at a time and press Send in each.${am&&nAuto?` Or send all ${nAuto} emails at once.`:''}</p>
+    <div class="list">${gs.map((g,i)=>{const {c,ph,em}=info[i];return `<div class="li wa-grp" data-g="${i}"><div style="flex:1;min-width:0"><b>${esc(g.name||'Unassigned tasks')}</b> <span class="tag">${plural(g.items.length,'task')}</span><div class="hint">${g.name?[ph?'WhatsApp '+esc(c.phone):'No WhatsApp number',em?esc(em):'No email'].join(' · '):'No assignee. Choose a recipient yourself.'}</div><div class="hint grp-subj">${esc(g.items.map(t=>t.subj).slice(0,3).join(' · '))}${g.items.length>3?' …':''}</div><div class="hint grp-state" id="gs${i}"></div></div><div class="grp-btns"><button class="btn" data-prev="${i}">Preview</button>${ph?`<button class="btn${channel==='wa'?' wa':''}" data-open="${i}">${icon('msg')}WhatsApp</button>`:''}${em?`<button class="btn${channel==='email'?' primary':''}" data-mail="${i}">${icon('mail')}Email</button>`:''}</div></div>`;}).join('')}</div>`,
+    footer:`${am&&nAuto?`<button class="btn primary left" id="bkAll">${icon('mail')}Send all ${nAuto} emails now</button>`:''}<button class="btn" data-close>Done</button>`});
+  const mark=(i,how)=>{const el=d.querySelector('#gs'+i);if(el)el.textContent=(how==='emailsent'?'Email sent at ':how==='email'?'Email app opened at ':'Opened in WhatsApp at ')+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(how==='emailsent'?'.':'. Press Send there.');};
   d.querySelector('.body').addEventListener('click',e=>{
-    const p=e.target.closest('[data-prev]'),o=e.target.closest('[data-open]');
-    if(p){const i=+p.dataset.prev,g=gs[i];openComposer(g.items,{contact:g.name?matchContact(g.name):null,name:g.name,type:forceType,onOpened:()=>mark(i)});}
-    if(o){const i=+o.dataset.open,g=gs[i],c=matchContact(g.name);
+    const p=e.target.closest('[data-prev]'),o=e.target.closest('[data-open]'),m=e.target.closest('[data-mail]');
+    if(p){const i=+p.dataset.prev,g=gs[i];openComposer(g.items,{contact:info[i].c,name:g.name,type:forceType,channel,onOpened:how=>mark(i,how)});}
+    if(o){const i=+o.dataset.open,g=gs[i],c=info[i].c;
       if(locked('g:'+i+':'+g.items.map(t=>t.id).join(','))){toast('Already opened. Wait a moment.');return;}
       const type=forceType||autoType(g.items);
-      if(!openWa(waUrl(normPhone(c.phone),buildMessage(g.items,type,c)))){toast('Your browser blocked the new tab. Use Preview, then Open WhatsApp.');return;}
-      markWa(g.items,type,c.name);mark(i);renderAll();}
+      if(!openWa(waUrl(info[i].ph,buildMessage(g.items,type,c)))){toast('Your browser blocked the new tab. Use Preview, then Open WhatsApp.');return;}
+      markSent(g.items,type,'wa',c.name);mark(i,'wa');renderAll();}
+    if(m){const i=+m.dataset.mail,g=gs[i],c=info[i].c;const type=forceType||autoType(g.items);
+      openMail(mailtoUrl(info[i].em,buildSubject(g.items,type,c),emailText(buildMessage(g.items,type,c))));markSent(g.items,type,'email',c.name);mark(i,'email');renderAll();}
   });
+  const ba=d.querySelector('#bkAll');if(ba)ba.onclick=async()=>{
+    if(!await confirmBox(`Send ${nAuto} emails now? Each person gets only their own tasks.`,'Send emails'))return;
+    ba.disabled=true;let ok=0,fail=0;
+    for(let i=0;i<gs.length;i++){const {c,em}=info[i];if(!em)continue;const g=gs[i],type=forceType||autoType(g.items);
+      try{await sendEmailAuto(em,c.name,buildSubject(g.items,type,c),emailText(buildMessage(g.items,type,c)));markSent(g.items,type,'email',c.name,true);mark(i,'emailsent');ok++;}catch(e){console.error(e);fail++;const el=d.querySelector('#gs'+i);if(el)el.textContent='Not sent: '+(e.message||'error');}}
+    renderAll();toast(`${plural(ok,'email')} sent`+(fail?`, ${fail} failed`:''));ba.disabled=false;
+  };
 }
-function remindAll(){bulkWhatsApp(tasks.filter(isOverdue),'overdue');}
+function remindAll(){bulkWhatsApp(tasks.filter(isOverdue),'overdue','wa');}
 
 /* ---------- Template settings (global, or one contact's overrides) ---------- */
 function openTemplatesDlg(contactId){
@@ -1642,20 +1931,21 @@ function openTemplatesDlg(contactId){
   let type='assign',lastTa=null;
   const sample=sortList(tasks.filter(t=>!t.deleted),'ser-asc').slice(0,150);
   const g=k=>(wa.templates[type]||{})[k]||'';
-  const d=openDlg({title:contact?`Template for ${contact.name}`:'WhatsApp templates',wide:true,body:`
+  const d=openDlg({title:contact?`Template for ${contact.name}`:'Message templates (WhatsApp and email)',wide:true,body:`
     ${contact?`<div class="checks" id="tpMode"><label><input type="radio" name="tpm" value="default" ${ct.tplMode!=='custom'?'checked':''}> Use the global default</label><label><input type="radio" name="tpm" value="custom" ${ct.tplMode==='custom'?'checked':''}> Use a custom template for ${esc(contact.name)}</label></div>
-      <div class="fgrid two"><div class="field"><label for="tpGreet">Address as ({name})</label><input id="tpGreet" value="${esc(ct.greet)}" placeholder="${esc(contact.name)}"><p class="hint">e.g. “Sir” or “Maj Sahib”. Blank uses the contact name.</p></div>
+      <div class="fgrid two"><div class="field"><label for="tpGreet">Address as ({name})</label><input id="tpGreet" value="${esc(ct.greet)}" placeholder="${esc(contact.name)}"><p class="hint">e.g. “Sir”, “Madam” or a first name. Blank uses the contact name.</p></div>
       <div class="field"><label for="tpSig">Signature for this person</label><input id="tpSig" value="${esc(ct.signature)}" placeholder="${esc(wa.signature||'(global signature)')}"></div></div>`:''}
     <div class="tp-grid">
       <div class="tp-edit">
         <div class="row"><div class="field" style="flex:1"><label for="tpType">Message type</label><select id="tpType">${Object.entries(WA_TYPES).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></div></div>
+        <div class="field"><label for="tpSubj">Email subject</label><input id="tpSubj"><p class="hint">Used only for emails. {subj} is the first task's subject; {more} adds “(+2 more)” when there are several.</p></div>
         <div class="field"><label for="tpIntro">Opening</label><textarea id="tpIntro" rows="3"></textarea></div>
         <div class="field"><label for="tpItem">Each task</label><textarea id="tpItem" rows="6"></textarea><p class="hint">Repeated for every task. Lines whose fields are empty are left out automatically.</p></div>
         <div class="field"><label for="tpClose">Closing</label><textarea id="tpClose" rows="3"></textarea></div>
         ${contact?'<p class="hint" id="tpInherit">Leave a box empty to use the global wording (shown faintly).</p>':`
         <div class="field"><span class="lbl">Quick build: fields in each task</span><div class="checks" id="tpFields">${['ser','subj','comments','assignee','action','status','targetDate','remarks','cat'].map(f=>`<label><input type="checkbox" value="${f}" ${['subj','comments','targetDate','action','remarks'].includes(f)?'checked':''}> ${esc({ser:'Serial',subj:'Subject',comments:'Details',assignee:'Assignee',action:'Action',status:'Status',targetDate:'Target date',remarks:'Remarks',cat:'Category'}[f])}</label>`).join('')}</div><button class="btn" id="tpBuild" style="align-self:flex-start">Rebuild “Each task” from these fields</button></div>
         <div class="fgrid two">
-          <div class="field"><label for="tpSigG">Signature ({signature})</label><input id="tpSigG" value="${esc(wa.signature)}" placeholder="e.g. Maj Hilmi, SO A&Q"></div>
+          <div class="field"><label for="tpSigG">Signature ({signature})</label><input id="tpSigG" value="${esc(wa.signature)}" placeholder="e.g. Your name, your title"></div>
           <div class="field"><label for="tpNum">Task numbering</label><select id="tpNum">${[['1.','1. 2. 3.'],['1)','1) 2) 3)'],['•','• bullets'],['none','None']].map(([v,l])=>`<option value="${v}"${wa.numbering===v?' selected':''}>${l}</option>`).join('')}</select></div>
           <div class="field"><label for="tpSep">Between tasks</label><select id="tpSep"><option value="blank">Blank line</option><option value="line"${wa.separator==='line'?' selected':''}>Divider line</option></select></div>
           <div class="field"><label for="tpDate">Date format</label><select id="tpDate"><option value="long">15 Oct 2026</option><option value="short"${wa.dateFmt==='short'?' selected':''}>15/10/2026</option></select></div>
@@ -1669,15 +1959,15 @@ function openTemplatesDlg(contactId){
       </div>
     </div>`,
     footer:`${contact?'<button class="btn ghost left" id="tpRestore">Restore global default</button>':''}<button class="btn ghost${contact?'':' left'}" id="tpReset">Reset this message type</button><button class="btn" data-close>Cancel</button><button class="btn primary" id="tpSave">Save templates</button>`});
-  const ti=d.querySelector('#tpIntro'),tt=d.querySelector('#tpItem'),tc=d.querySelector('#tpClose');
-  [ti,tt,tc].forEach(x=>x.addEventListener('focus',()=>lastTa=x));
+  const ti=d.querySelector('#tpIntro'),tt=d.querySelector('#tpItem'),tc=d.querySelector('#tpClose'),tsj=d.querySelector('#tpSubj');
+  [ti,tt,tc,tsj].forEach(x=>x.addEventListener('focus',()=>lastTa=x));
   const store=()=>{
-    if(contact){ct.tpl[type]={intro:ti.value.trim()?ti.value:'',item:tt.value.trim()?tt.value:'',closing:tc.value.trim()?tc.value:''};}
-    else{wa.templates[type]={intro:ti.value,item:tt.value,closing:tc.value};}
+    if(contact){ct.tpl[type]={subject:tsj.value.trim()?tsj.value:'',intro:ti.value.trim()?ti.value:'',item:tt.value.trim()?tt.value:'',closing:tc.value.trim()?tc.value:''};}
+    else{wa.templates[type]={subject:tsj.value,intro:ti.value,item:tt.value,closing:tc.value};}
   };
   const load=()=>{
-    if(contact){const o=ct.tpl[type]||{};ti.value=o.intro||'';tt.value=o.item||'';tc.value=o.closing||'';ti.placeholder=g('intro');tt.placeholder=g('item');tc.placeholder=g('closing');}
-    else{ti.value=g('intro');tt.value=g('item');tc.value=g('closing');}
+    if(contact){const o=ct.tpl[type]||{};tsj.value=o.subject||'';ti.value=o.intro||'';tt.value=o.item||'';tc.value=o.closing||'';tsj.placeholder=g('subject');ti.placeholder=g('intro');tt.placeholder=g('item');tc.placeholder=g('closing');}
+    else{tsj.value=g('subject');ti.value=g('intro');tt.value=g('item');tc.value=g('closing');}
   };
   const readOpts=()=>{
     if(contact){const m=d.querySelector('input[name="tpm"]:checked');ct.tplMode=m?m.value:'default';ct.greet=d.querySelector('#tpGreet').value.trim();ct.signature=d.querySelector('#tpSig').value.trim();return;}
@@ -1687,8 +1977,8 @@ function openTemplatesDlg(contactId){
     store();readOpts();
     const saved=settings.wa;settings.wa=wa;
     const tmpC=contact?Object.assign({},contact,ct):null;
-    const t=taskById(d.querySelector('#tpTask').value)||normTask({subj:'Monthly office supplies order',comments:'Check stock\nPlace order',targetDate:addDaysYMD(2),priority:'IMP',assignedStatus:'Assigned',assignee:contact?contact.name:'Office Assistant',remarks:'Example'});
-    try{d.querySelector('#tpOut').textContent=buildMessage([t],type,tmpC,contact?contact.name:(assigneeName(t)||'Sir'));}finally{settings.wa=saved;}
+    const t=taskById(d.querySelector('#tpTask').value)||normTask({subj:'Monthly office supplies order',comments:'Check stock\nPlace order',targetDate:addDaysYMD(2),priority:prioCodes()[0],assignedStatus:'Assigned',assignee:contact?contact.name:'Office Assistant',remarks:'Example'});
+    try{const fb=contact?contact.name:(assigneeName(t)||settings.greetFallback||'Sir');d.querySelector('#tpOut').textContent='Email subject: '+buildSubject([t],type,tmpC,fb)+'\n\n'+buildMessage([t],type,tmpC,fb);}finally{settings.wa=saved;}
   };
   load();preview();
   d.querySelector('#tpType').onchange=e=>{store();type=e.target.value;load();preview();};
@@ -1705,7 +1995,7 @@ function openTemplatesDlg(contactId){
     store();readOpts();
     if(contact){
       // keep only non-empty overrides
-      const clean={};Object.entries(ct.tpl).forEach(([k,o])=>{const x={};['intro','item','closing'].forEach(f=>{if(o&&o[f])x[f]=o[f];});if(Object.keys(x).length)clean[k]=x;});
+      const clean={};Object.entries(ct.tpl).forEach(([k,o])=>{const x={};['subject','intro','item','closing'].forEach(f=>{if(o&&o[f])x[f]=o[f];});if(Object.keys(x).length)clean[k]=x;});
       Object.assign(contact,{tplMode:ct.tplMode,tpl:clean,greet:ct.greet,signature:ct.signature});
     }else settings.wa=wa;
     saveSettings();d._close();toast(contact?`Template saved for ${contact.name}`:'WhatsApp templates saved');
@@ -1867,7 +2157,7 @@ function openExportFmtDlg(backToPreview){
     <div class="field"><label for="exTitle">Document title</label><input id="exTitle" value="${esc(cfg.docTitle)}" style="font-weight:600"></div>
     <div class="fgrid two">
       <div class="field"><label for="exDate">Date stamp (top right)</label><input id="exDate" value="${esc(cfg.dateLabel)}" placeholder="${esc(todayLabel())}"><p class="hint">Leave blank to use today's date.</p></div>
-      <div class="field"><label for="exFoot">Footer sign-off</label><input id="exFoot" value="${esc(cfg.footerNote)}" placeholder="e.g. Prepared by: SO A&Q"></div>
+      <div class="field"><label for="exFoot">Footer sign-off</label><input id="exFoot" value="${esc(cfg.footerNote)}" placeholder="e.g. Prepared by: your name"></div>
       <div class="field"><label for="exFont">Font</label><select id="exFont">${optList(['Arial','Times New Roman','Calibri'],cfg.font)}</select></div>
       <div class="field"><label for="exOrient">Page</label><select id="exOrient"><option value="p">A4 portrait</option><option value="l"${cfg.landscape?' selected':''}>A4 landscape</option></select></div>
       <div class="field"><label for="exHead">Header row colour</label><input id="exHead" type="color" value="${esc(cfg.headerBg)}"></div>
@@ -1935,14 +2225,14 @@ function parseWordHTML(html){
       if(cells.length===1||(filled.length===1&&cells.length<map.length&&!/^\d+$/.test(filled[0]))){
         const name=filled[0].trim();if(name.length<60){cat=name;newCats.add(name);}return;
       }
-      const t={ser:'',subj:'',comments:'',remarks:'',priority:'IMP',status:'To Do',assignee:'',assignedStatus:'Unassigned',targetDate:'',cat:cat||'Review'};
+      const t={ser:'',subj:'',comments:'',remarks:'',priority:prioCodes()[0],status:openStatuses()[0],assignee:'',assignedStatus:'Unassigned',targetDate:'',cat:cat||'Review'};
       const extra=[];
       cells.forEach((c,i)=>{
         const k=map[i];const lines=blockLines(c);const v=lines.join(' ');
         if(!k){if(v)extra.push(v);return;}
         if(k==='comments')t.comments=lines.map(l=>l.replace(/^[•\-–·\u2022\uf0b7]\s*/,'')).join('\n');
-        else if(k==='action'){const p=PRIORITIES.find(p=>p.toLowerCase()===v.toLowerCase().replace(/[^a-z]/g,''));if(p)t.priority=p;else if(v){const st=STATUSES.find(s=>s.toLowerCase()===v.toLowerCase());if(st)t.status=st;else extra.push(v);}}
-        else if(k==='status'){const st=STATUSES.find(s=>s.toLowerCase()===v.toLowerCase());if(st)t.status=st;else if(/done|complete/i.test(v))t.status='Completed';}
+        else if(k==='action'){const vv=v.toLowerCase().replace(/[^a-z0-9]/g,'');const p=prioList().find(p=>p.code.toLowerCase().replace(/[^a-z0-9]/g,'')===vv||String(p.label||'').toLowerCase().replace(/[^a-z0-9]/g,'')===vv);if(p)t.priority=p.code;else if(v){const st=matchStatus(v);if(st)t.status=st;else extra.push(v);}}
+        else if(k==='status'){const st=matchStatus(v);if(st)t.status=st;else if(/done|complete/i.test(v))t.status=DONE;}
         else if(k==='assignee'){if(v&&!/^[-—]$|unassigned/i.test(v)){t.assignee=v;t.assignedStatus='Assigned';}}
         else if(k==='targetDate'){t.targetDate=parseDateLoose(v);const tm=/(?:,|\s)\s*([01]?\d|2[0-3]):([0-5]\d)\b/.exec(v);if(t.targetDate&&tm)t.targetTime=tm[1].padStart(2,'0')+':'+tm[2];}
         else if(k==='created'){/* entry date comes from the import itself */}
@@ -1957,6 +2247,7 @@ function parseWordHTML(html){
 }
 async function handleWordFile(file){
   if(!file)return;
+  if(!can('edit')){toast('Your role cannot import tasks');return;}
   const name=file.name.toLowerCase();
   try{
     let html='';
@@ -1973,6 +2264,7 @@ async function handleWordFile(file){
 }
 async function restoreFile(file){
   if(!file)return;
+  if(!can('backup')){toast('Only the Owner can restore a backup into this register');return;}
   let data;try{data=JSON.parse(await file.text());}catch(e){toast('That file is not a valid backup');return;}
   let inTasks=Array.isArray(data)?data:(data.tasks||data.hilmi_tasks_v8||[]);
   if(!Array.isArray(inTasks)||!inTasks.length){toast('No tasks found in that backup');return;}
@@ -1999,17 +2291,18 @@ function openSyncDlg(){
     ?`<div class="note"><b>Cloud sync is on.</b> Your register is saved to your Claude account. Open this same page link on your phone, iPad or laptop while signed in and you see the same tasks; edits appear on other open devices within seconds.</div>
       <p class="hint">Data is private to your account. Other people you share the link with cannot see your tasks.</p>`
     :`<div class="note"><b>Saved on this device only.</b> ${cloud.note==='Sign in to sync'?'Sign in to Claude to turn on cloud sync.':'To keep phone and laptop in step, open your hosted web address and sign in, or move tasks between devices with a backup file.'}</div>`;
-  const d=openDlg({title:'Sync & backup',body:body+`
-    <div class="list" id="bkBlock"><p class="hint">Loading backup options…</p></div>
+  const regLine=cloud.reg&&cloud.kind==='firebase'?`<p class="hint">Open register: <b>${esc(cloud.reg.name)}</b> · your role: ${ROLE_LABEL[role()]}.</p>`:'';
+  const d=openDlg({title:'Sync & backup',body:body+regLine+(can('backup')?`
+    <div class="list" id="bkBlock"><p class="hint">Loading backup options…</p></div>`:'<p class="hint">Backups and restore are done by the Owner of this register.</p>')+(can('purge')?`
     <div class="list">
       <div class="li"><div style="flex:1"><b>Empty Trash</b><div class="hint">${tasks.filter(t=>t.deleted).length} tasks in Trash.</div></div><button class="btn danger" id="bkTrash">${icon('trash')}Empty</button></div>
-    </div>
+    </div>`:'')+`
     <p class="hint">Tip for iPhone: open the page in Safari, tap Share → Add to Home Screen to launch it like an app.</p>`,footer:`<button class="btn" data-close>Close</button>`});
   const fo=d.querySelector('#fbOut');if(fo)fo.onclick=async()=>{d._close();if(await confirmBox('Sign out on this device? Your tasks stay safe in the cloud.','Sign out')){try{localStorage.removeItem('hilmi_cache_v9');}catch(e){}cloud.auth.signOut();}};
   const fu=d.querySelector('#fbUp');if(fu)fu.onclick=()=>{d._close();uploadLocalTasks();};
   const fi=d.querySelector('#fbIn');if(fi)fi.onclick=()=>{d._close();openSignIn();};
-  renderBackupBlock(d);
-  d.querySelector('#bkTrash').onclick=async()=>{const n=tasks.filter(t=>t.deleted);if(!n.length)return;d._close();if(await confirmBox(`Permanently delete ${n.length} task${n.length>1?'s':''} in Trash?`,'Empty Trash',true)){n.forEach(t=>removeTaskStore(t.id));tasks=tasks.filter(t=>!t.deleted);renderAll();toast('Trash emptied');}};
+  if(can('backup'))renderBackupBlock(d);
+  const bt=d.querySelector('#bkTrash');if(bt)bt.onclick=async()=>{const n=tasks.filter(t=>t.deleted);if(!n.length)return;d._close();if(await confirmBox(`Permanently delete ${n.length} task${n.length>1?'s':''} in Trash?`,'Empty Trash',true)){n.forEach(t=>removeTaskStore(t.id));tasks=tasks.filter(t=>!t.deleted);renderAll();toast('Trash emptied');}};
 }
 
 /* ================= Backup folder (File System Access API) =================
@@ -2066,7 +2359,7 @@ async function listFolderBackups(){
 }
 // Optional: one automatic backup per day into the chosen folder while the app is open
 async function autoFolderBackup(){
-  if(!FS_DIR||!lsGet('hilmi_autoFolderBackup'))return;
+  if(!FS_DIR||!lsGet('hilmi_autoFolderBackup')||!can('backup'))return;
   if(!await loadBackupDir())return;
   const today=localYMD(new Date());
   if(lsGet('hilmi_lastAutoBackupDay')===today)return;
@@ -2143,7 +2436,7 @@ function openImportReview(res,fname){
 }
 
 /* ================= Backup ================= */
-function backupBlob(){return new Blob([JSON.stringify({app:'hilmi-task-suite',version:SCHEMA,exportedAt:new Date().toISOString(),settings,tasks},null,1)],{type:'application/json'});}
+function backupBlob(){return new Blob([JSON.stringify({app:'master-task-suite',appVersion:APP_VERSION,version:SCHEMA,register:cloud.reg?cloud.reg.name:'',exportedAt:new Date().toISOString(),settings,tasks},null,1)],{type:'application/json'});}
 
 /* ================= Serial renumbering (per register) ================= */
 function renumberStage(stage){
@@ -2154,6 +2447,7 @@ function renumberStage(stage){
   return changed;
 }
 async function renumberCurrent(){
+  if(!can('edit')){toast('Your role cannot renumber');return;}
   const tab=ui.quick?'active':ui.filter;
   if(tab==='trash'){toast('Trash has no serial numbers to renumber');return;}
   const stages=tab==='all'?STAGES.slice():[tab];
@@ -2166,14 +2460,350 @@ async function renumberCurrent(){
 }
 function sampleTasks(){
   return [
-    {cat:'Adm',subj:'Monthly office supplies order',comments:'Check stock of stationery and printer toner\nPrepare requisition list\nGet approval and place order',assignedStatus:'Assigned',assignee:'Office Assistant',priority:'IMP',status:'In Progress',targetDate:addDaysYMD(-2),remarks:'Example task: delete when done'},
-    {cat:'Misc',subj:'Arrange weekly coordination meeting',comments:'Book the conference room\nCirculate agenda to all sections\nPrepare attendance sheet',assignedStatus:'Assigned',assignee:'Admin Clerk',priority:'Pri',status:'To Do',targetDate:addDaysYMD(2),remarks:'Example task: delete when done'},
-    {cat:'Review',subj:'Review annual leave plan',comments:'Collect leave requests from all staff\nCheck for overlaps in key appointments\nPut up for approval',assignedStatus:'Unassigned',assignee:'',priority:'Routine',status:'To Do',targetDate:addDaysYMD(10),remarks:'Example task: delete when done'}
+    {cat:'Admin',subj:'Monthly office supplies order',comments:'Check stock of stationery and printer toner\nPrepare requisition list\nGet approval and place order',assignedStatus:'Assigned',assignee:'Office Assistant',priority:prioCodes()[0],status:openStatuses()[1]||openStatuses()[0],targetDate:addDaysYMD(-2),remarks:'Example task: delete when done'},
+    {cat:'Meetings',subj:'Arrange weekly coordination meeting',comments:'Book the conference room\nCirculate agenda to all sections\nPrepare attendance sheet',assignedStatus:'Assigned',assignee:'Admin Clerk',priority:prioCodes()[1]||prioCodes()[0],status:openStatuses()[0],targetDate:addDaysYMD(2),remarks:'Example task: delete when done'},
+    {cat:'Review',subj:'Review annual leave plan',comments:'Collect leave requests from all staff\nCheck for overlaps in key appointments\nPut up for approval',assignedStatus:'Unassigned',assignee:'',priority:prioCodes()[prioCodes().length-1],status:openStatuses()[0],targetDate:addDaysYMD(10),remarks:'Example task: delete when done'}
   ].map(x=>{const t=normTask(x);placeSer(t,'active',null);logEv(t,'created',{newSer:serLabel(t)});tasks.push(t);return t;});
 }
 function toggleTheme(){
   const r=document.documentElement;const cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   const nx=cur==='dark'?'light':'dark';r.setAttribute('data-theme',nx);lsSet('hilmi_theme',nx);
+}
+
+/* ================= Setup (everything the Owner can change without new code) ================= */
+const VOICE_LANGS=[['en-US','English (US)'],['en-GB','English (UK)'],['en-IN','English (India)'],['en-AU','English (Australia)'],['ur-PK','Urdu (Pakistan)'],['ar-SA','Arabic'],['hi-IN','Hindi'],['fr-FR','French'],['de-DE','German'],['es-ES','Spanish']];
+function openSetupDlg(sec){
+  if(!can('setup')){toast('Only the register Owner can change Setup');return;}
+  const S=plain(settings);
+  let prios=S.priorities.map(p=>({orig:p.code,code:p.code,label:p.label||''}));
+  let stats=S.statuses.map(x=>({orig:x,name:x}));
+  sec=sec||'general';
+  const SECS=[['general','General'],['lists','Lists'],['email','Email'],['reminders','Reminders'],['more','More settings']];
+  const d=openDlg({title:'Setup',wide:true,body:`<div class="setup-nav" role="tablist">${SECS.map(([k,l])=>`<button data-sec="${k}" aria-selected="${k===sec}">${l}</button>`).join('')}</div><div id="suBody"></div>`,
+    footer:`<button class="btn" data-close>Cancel</button><button class="btn primary" id="suSave">Save setup</button>`});
+  const box=d.querySelector('#suBody');
+  const v=id=>{const el=box.querySelector('#'+id);return el?(el.type==='checkbox'?el.checked:el.value):undefined;};
+  // keep edits when switching sections
+  const grab=()=>{
+    const g=id=>v(id);
+    if(box.querySelector('#suName')){S.brand={name:g('suName').trim()||'Task Suite',badge:g('suBadge').trim().slice(0,4),subtitle:g('suSub').trim()};S.greetFallback=g('suGreet').trim()||'Sir';S.countryCode=(g('suCC')||'').replace(/\D/g,'')||'92';S.voiceLang=g('suVoice')||'en-US';S.doneLabel=g('suDone').trim()||DONE;}
+    if(box.querySelector('#suPrio')){box.querySelectorAll('[data-pi]').forEach(i=>{prios[+i.dataset.pi][i.dataset.k]=i.value;});box.querySelectorAll('[data-si]').forEach(i=>{stats[+i.dataset.si].name=i.value;});}
+    if(box.querySelector('#suMethod')){S.email.method=g('suMethod');S.email.emailjs={serviceId:g('suJsS').trim(),templateId:g('suJsT').trim(),publicKey:g('suJsK').trim()};S.email.fromName=g('suFrom').trim();S.email.replyTo=g('suReply').trim();}
+    if(box.querySelector('#suRemOn')){S.reminders={enabled:g('suRemOn'),hour:Math.min(23,Math.max(0,parseInt(g('suRemH'),10)||8)),timeZone:g('suRemTz').trim()||'Asia/Karachi',overdue:g('suRemO'),dueToday:g('suRemT'),dueSoonDays:Math.min(14,Math.max(0,parseInt(g('suRemS'),10)||0)),ownerDigest:g('suRemD'),digestTo:g('suRemDT').trim()};}
+  };
+  const draw=()=>{
+    d.querySelectorAll('[data-sec]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sec===sec)));
+    if(sec==='general')box.innerHTML=`<div class="setup-sec">
+      <p class="hint">These settings belong to this register${cloud.reg&&cloud.reg.kind==='shared'?` (“${esc(cloud.reg.name)}”) and everyone in it sees them`:''}.</p>
+      <div class="fgrid"><div class="field"><label for="suName">App name</label><input id="suName" value="${esc(S.brand.name)}"></div>
+      <div class="field"><label for="suBadge">Badge (up to 4 letters)</label><input id="suBadge" maxlength="4" value="${esc(S.brand.badge)}"></div>
+      <div class="field"><label for="suSub">Subtitle</label><input id="suSub" value="${esc(S.brand.subtitle)}" placeholder="e.g. Office task register"></div></div>
+      <div class="fgrid"><div class="field"><label for="suGreet">Default greeting ({name})</label><input id="suGreet" value="${esc(S.greetFallback)}"><p class="hint">Used when a message has no named recipient, e.g. “Sir”, “Team”.</p></div>
+      <div class="field"><label for="suCC">Country code for phone numbers</label><input id="suCC" inputmode="numeric" value="${esc(S.countryCode)}"><p class="hint">Numbers starting with 0 get this code.</p></div>
+      <div class="field"><label for="suVoice">Voice typing language</label><select id="suVoice">${VOICE_LANGS.concat(VOICE_LANGS.some(x=>x[0]===S.voiceLang)?[]:[[S.voiceLang,S.voiceLang]]).map(([k,l])=>`<option value="${k}"${k===S.voiceLang?' selected':''}>${esc(l)}</option>`).join('')}</select><p class="hint">${SR?'Dates, names and priorities are picked up from English speech; other languages are typed as spoken.':'This browser has no voice typing. Use Chrome, Edge or Safari.'}</p></div></div>
+      <div class="fgrid two"><div class="field"><label for="suDone">Name shown for “Completed”</label><input id="suDone" value="${esc(S.doneLabel)}"></div></div></div>`;
+    else if(sec==='lists')box.innerHTML=`<div class="setup-sec">
+      <div class="li"><div style="flex:1"><b>Categories</b><div class="hint">${esc(settings.categories.join(' · '))}</div></div><button class="btn" id="suCats">${icon('folder')}Edit categories</button></div>
+      <div class="field" id="suPrio"><span class="lbl">Priorities (top = highest)</span><div class="list">${prios.map((p,i)=>`<div class="li"><input type="text" data-pi="${i}" data-k="code" value="${esc(p.code)}" placeholder="Code, e.g. IMP" style="max-width:120px"><input type="text" data-pi="${i}" data-k="label" value="${esc(p.label)}" placeholder="Meaning, e.g. Important"><button class="btn ghost icon" data-pu="${i}" ${i?'':'disabled'}>↑</button><button class="btn ghost icon danger" data-pd="${i}" title="Remove">${icon('trash')}</button></div>`).join('')}</div><button class="btn" id="suPAdd" style="align-self:flex-start">${icon('plus')}Add priority</button><p class="hint">The code shows in the table and exports. Renaming a code updates every task that uses it.</p></div>
+      <div class="field"><span class="lbl">Work statuses for active tasks (in order)</span><div class="list">${stats.map((x,i)=>`<div class="li"><input type="text" data-si="${i}" value="${esc(x.name)}"><button class="btn ghost icon" data-su="${i}" ${i?'':'disabled'}>↑</button><button class="btn ghost icon danger" data-sd="${i}" title="Remove">${icon('trash')}</button></div>`).join('')}</div><button class="btn" id="suSAdd" style="align-self:flex-start">${icon('plus')}Add status</button><p class="hint">The first status is used for new tasks. “${esc(S.doneLabel)}” is always last and moves a task to the Completed tab; you can rename it under General.</p></div></div>`;
+    else if(sec==='email'){
+      const fbm=mode==='cloud'&&cloud.kind==='firebase';
+      box.innerHTML=`<div class="setup-sec">
+      <div class="field"><label for="suMethod">How emails are sent</label><select id="suMethod">
+        <option value="none"${S.email.method==='none'?' selected':''}>Email button only (opens your email app, you press Send)</option>
+        <option value="emailjs"${S.email.method==='emailjs'?' selected':''}>Automatic, through EmailJS (free account, monthly limit)</option>
+        <option value="server"${S.email.method==='server'?' selected':''}>Automatic, through your Firebase mail server (Trigger Email extension)</option></select></div>
+      <div class="note" id="suJsBox"><b>EmailJS:</b> create a free account at emailjs.com, connect your email service, and make a template whose <i>To email</i> is <code>{{to_email}}</code>, subject <code>{{subject}}</code> and content <code>{{message}}</code>. Then copy the three IDs here. The User guide has step-by-step screenshots-free instructions.
+        <div class="fgrid" style="margin-top:8px"><div class="field"><label for="suJsS">Service ID</label><input id="suJsS" value="${esc(S.email.emailjs.serviceId)}"></div><div class="field"><label for="suJsT">Template ID</label><input id="suJsT" value="${esc(S.email.emailjs.templateId)}"></div><div class="field"><label for="suJsK">Public key</label><input id="suJsK" value="${esc(S.email.emailjs.publicKey)}"></div></div></div>
+      <div class="note" id="suSrvBox"><b>Firebase mail server:</b> ${fbm?(cloud.mailAllowed?'ready: your email is allowed to send.':'not ready for your account. Install the “Trigger Email from Firestore” extension (collection <code>mail</code>) and add your email to <code>config/mail → allowed</code> in Firestore. Needs the Blaze plan.'):'available only when the app is connected to Firebase.'}</div>
+      <div class="fgrid two"><div class="field"><label for="suFrom">Sender name</label><input id="suFrom" value="${esc(S.email.fromName)}" placeholder="e.g. Your name"></div><div class="field"><label for="suReply">Reply-to email</label><input id="suReply" type="email" value="${esc(S.email.replyTo)}" placeholder="${esc(who()||'you@example.com')}"></div></div>
+      <div class="row"><input id="suTestTo" type="email" placeholder="Send a test email to…" value="${esc(who())}"><button class="btn" id="suTest">${icon('mail')}Send test</button></div>
+      <p class="hint">Assignees need an email address in Assignee contacts. Message wording comes from Message templates.</p></div>`;
+      const sync=()=>{const m=box.querySelector('#suMethod').value;box.querySelector('#suJsBox').hidden=m!=='emailjs';box.querySelector('#suSrvBox').hidden=m!=='server';};
+      box.querySelector('#suMethod').onchange=sync;sync();
+    }
+    else if(sec==='reminders'){const R=S.reminders;box.innerHTML=`<div class="setup-sec">
+      <div class="note warn"><b>Needs the server part.</b> Daily reminder emails go out even when nobody has the app open, so they are sent by a Cloud Function on your Firebase project (Blaze plan) together with the Trigger Email extension. Copies of the app without these simply ignore this section. Setup steps are in the User guide.</div>
+      <div class="checks"><label><input type="checkbox" id="suRemOn" ${R.enabled?'checked':''}> Send daily reminder emails for this register</label></div>
+      <div class="fgrid"><div class="field"><label for="suRemH">Hour of day (0–23)</label><input id="suRemH" type="number" min="0" max="23" value="${esc(R.hour)}"></div>
+      <div class="field"><label for="suRemTz">Time zone</label><input id="suRemTz" value="${esc(R.timeZone)}" placeholder="Asia/Karachi"></div>
+      <div class="field"><label for="suRemS">Also remind when due within (days)</label><input id="suRemS" type="number" min="0" max="14" value="${esc(R.dueSoonDays)}"><p class="hint">0 = off.</p></div></div>
+      <div class="checks"><label><input type="checkbox" id="suRemO" ${R.overdue?'checked':''}> Overdue tasks</label><label><input type="checkbox" id="suRemT" ${R.dueToday?'checked':''}> Tasks due today</label></div>
+      <div class="checks"><label><input type="checkbox" id="suRemD" ${R.ownerDigest?'checked':''}> Also send me a daily summary of all overdue and due tasks</label></div>
+      <div class="field"><label for="suRemDT">Summary goes to</label><input id="suRemDT" type="email" value="${esc(R.digestTo)}" placeholder="${esc(who()||'you@example.com')}"></div>
+      <p class="hint">Each assignee gets one email listing only their own tasks, using the Overdue reminder template. Tasks without an assignee email are only in your summary.</p></div>`;}
+    else box.innerHTML=`<div class="setup-sec"><div class="list">
+      ${[['columns','cols','Columns','Show, hide, rename and add your own columns'],['contacts','users','Assignee contacts','Names, WhatsApp numbers and emails'],['templates','msg','Message templates','WhatsApp and email wording for each message type'],['exportfmt','file','Word export format','Title, sign-off, colours and columns of the Word file'],['registers','users','Registers & members','Shared registers, members and roles'],['sync','db','Sync & backup','Cloud status, backup folder, restore, empty Trash'],['guide','file','User guide','How everything works']].filter(x=>x[0]!=='registers'||(mode==='cloud'&&cloud.kind==='firebase')).map(([k,ic,l,h])=>`<div class="li act-row" data-go="${k}"><span>${icon(ic)}</span><div style="flex:1"><b>${l}</b><div class="hint">${h}</div></div><span class="hint">Open →</span></div>`).join('')}</div></div>`;
+  };
+  draw();
+  d.querySelector('.setup-nav').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;grab();sec=b.dataset.sec;draw();});
+  box.addEventListener('click',async e=>{
+    const b=e.target.closest('button,[data-go]');if(!b)return;
+    if(b.dataset.go){grab();if(!await saveSetup(true))return;d._close();runMenu(b.dataset.go);return;}
+    if(b.id==='suCats'){grab();if(!await saveSetup(true))return;d._close();openCategoriesDlg();return;}
+    if(b.id==='suTest'){grab();const to=box.querySelector('#suTestTo').value.trim();if(!validEmail(to)){toast('Enter a valid email');return;}
+      const saved=settings;settings=Object.assign(plain(settings),{email:S.email});const m=autoEmailMethod();
+      if(!m){settings=saved;openMail(mailtoUrl(to,'Test from '+S.brand.name,'This is a test message from '+S.brand.name+'.'));toast('Automatic email is not ready, so your email app was opened instead.');return;}
+      b.disabled=true;try{await sendEmailAuto(to,'',`Test from ${S.brand.name}`,`This is a test email from ${S.brand.name}. Automatic email is working.`);toast('Test email sent to '+to);}catch(er){toast('Test failed: '+(er.message||'error'));}finally{settings=saved;b.disabled=false;}return;}
+    grab();
+    if(b.id==='suPAdd')prios.push({orig:null,code:'',label:''});
+    else if(b.dataset.pu){const i=+b.dataset.pu;[prios[i-1],prios[i]]=[prios[i],prios[i-1]];}
+    else if(b.dataset.pd){if(prios.length<=1){toast('Keep at least one priority');return;}prios.splice(+b.dataset.pd,1);}
+    else if(b.id==='suSAdd')stats.push({orig:null,name:''});
+    else if(b.dataset.su){const i=+b.dataset.su;[stats[i-1],stats[i]]=[stats[i],stats[i-1]];}
+    else if(b.dataset.sd){if(stats.length<=1){toast('Keep at least one status');return;}stats.splice(+b.dataset.sd,1);}
+    else return;
+    draw();
+  });
+  const saveSetup=async quiet=>{
+    grab();
+    const P=prios.map(p=>({orig:p.orig,code:String(p.code||'').trim(),label:String(p.label||'').trim()})).filter(p=>p.code);
+    const St=stats.map(x=>({orig:x.orig,name:String(x.name||'').trim()})).filter(x=>x.name);
+    if(!P.length){toast('Add at least one priority');return false;}
+    if(new Set(P.map(p=>p.code.toLowerCase())).size!==P.length){toast('Two priorities have the same code');return false;}
+    if(!St.length){toast('Add at least one status');return false;}
+    if(new Set(St.map(x=>x.name.toLowerCase())).size!==St.length){toast('Two statuses have the same name');return false;}
+    if(St.some(x=>x.name.toLowerCase()===DONE.toLowerCase()||x.name.toLowerCase()===S.doneLabel.toLowerCase())){toast(`“${S.doneLabel}” is the completed status and cannot be an active status`);return false;}
+    if(S.email.method==='server'&&!(mode==='cloud'&&cloud.kind==='firebase'))toast('Server email works only when the app is connected to Firebase.');
+    // rename cascades
+    const pRen=P.filter(p=>p.orig&&p.orig!==p.code),sRen=St.filter(x=>x.orig&&x.orig!==x.name);
+    const hit=tasks.filter(t=>pRen.some(p=>t.priority===p.orig)||sRen.some(x=>t.status===x.orig||t.prevStatus===x.orig));
+    if(hit.length&&!await confirmBox(`Renaming updates ${plural(hit.length,'task')} that use the old names. Continue?`,'Rename'))return false;
+    hit.forEach(t=>{pRen.forEach(p=>{if(t.priority===p.orig)t.priority=p.code;});sRen.forEach(x=>{if(t.status===x.orig)t.status=x.name;if(t.prevStatus===x.orig)t.prevStatus=x.name;});saveTask(t);});
+    S.priorities=P.map(p=>({code:p.code,label:p.label}));S.statuses=St.map(x=>x.name);
+    prios=S.priorities.map(p=>({orig:p.code,code:p.code,label:p.label}));stats=S.statuses.map(x=>({orig:x,name:x}));
+    ['brand','priorities','statuses','doneLabel','greetFallback','countryCode','voiceLang','email','reminders'].forEach(k=>settings[k]=plain(S[k]));
+    saveSettings();renderAll();if(!quiet)toast('Setup saved');return true;
+  };
+  d.querySelector('#suSave').onclick=async()=>{if(await saveSetup(false))d._close();};
+}
+
+/* ================= Registers & members ================= */
+function openRegistersDlg(){
+  if(!(mode==='cloud'&&cloud.kind==='firebase')){toast('Shared registers need the app to be connected to Firebase and signed in');return;}
+  const d=openDlg({title:'Registers & members',wide:true,body:'<div id="rgBody"></div>',footer:`<button class="btn" data-close>Close</button>`});
+  const box=d.querySelector('#rgBody');
+  let members=null; // working copy of the current shared register's members
+  const cur=cloud.reg;
+  const draw=()=>{
+    const u=cloud.user,regs=allRegs();
+    const isShared=cur&&cur.kind==='shared',owner=isShared&&cur.role==='owner',data=isShared?(cur.data||{}):{};
+    if(isShared&&!members)members=Object.entries(data.roles||{}).map(([email,role])=>({email,role,contact:(settings.contacts.find(c=>String(c.email||'').toLowerCase()===email)||{}).id||''}));
+    box.innerHTML=`<div class="setup-sec">
+      ${u.emailVerified?'':`<div class="note warn"><b>Verify your email.</b> Registers that other people share with ${esc(cloud.email)} appear only after you open the verification link sent to that address. <div class="row" style="margin-top:8px"><button class="btn" id="rgResend">Resend link</button><button class="btn primary" id="rgVerified">I have verified</button></div></div>`}
+      <div class="field"><span class="lbl">Your registers</span><div class="list">${regs.map(r=>`<div class="li"><div style="flex:1;min-width:0"><b>${esc(r.name)}</b><span class="role-chip">${r.kind==='personal'?'Personal':ROLE_LABEL[r.role]||'—'}</span><div class="hint">${r.kind==='personal'?'Only you can see this register.':r.role==='owner'?`Shared · ${Object.keys((r.data||{}).roles||{}).length} members`:'Owner: '+esc(r.ownerEmail||'')}</div></div>${r===cur||(cur&&r.kind===cur.kind&&r.id===cur.id)?'<span class="hint">Open now</span>':`<button class="btn" data-open="${esc(r.kind+':'+r.id)}">Open</button>`}</div>`).join('')}</div></div>
+      <details ${regs.length<2?'open':''}><summary class="lbl" style="cursor:pointer">Create a shared register</summary>
+        <div class="setup-sec" style="margin-top:10px"><div class="row"><input id="rgName" placeholder="Register name, e.g. Family tasks"></div>
+        <div class="checks"><label><input type="checkbox" id="rgCopySet" checked> Copy Setup, categories, contacts and templates from “${esc(cur?cur.name:'')}”</label></div>
+        <div class="field"><label for="rgCopyT">Tasks to copy in</label><select id="rgCopyT"><option value="none">None (start empty)</option><option value="active">Active tasks of “${esc(cur?cur.name:'')}”</option><option value="all">All tasks except Trash</option></select></div>
+        <button class="btn primary" id="rgCreate" style="align-self:flex-start">${icon('plus')}Create and open</button>
+        <p class="hint">You become its Owner. Then add members below by their email. They sign up on this site with that email, verify it, and the register appears in their register list.</p></div></details>
+      ${isShared?`<div class="field"><span class="lbl">Members of “${esc(cur.name)}”</span>
+        ${owner?`<div class="row"><span class="lbl">Name</span><input id="rgRename" value="${esc(cur.name)}"></div>`:''}
+        <div class="list"><div class="li"><div style="flex:1"><b>${esc(data.ownerEmail||'')}</b><span class="role-chip">Owner</span></div></div>
+        ${members.map((m,i)=>owner?`<div class="li ct-row"><input type="email" data-mi="${i}" data-k="email" value="${esc(m.email)}" placeholder="member@example.com"><select class="sel" data-mi="${i}" data-k="role">${['editor','assignee','viewer'].map(r=>`<option value="${r}"${m.role===r?' selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select>${m.role==='assignee'?`<select class="sel" data-mi="${i}" data-k="contact" title="Which assignee contact is this person?"><option value="">Link to contact…</option>${settings.contacts.map(c=>`<option value="${esc(c.id)}"${m.contact===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}<option value="__new">+ New contact</option></select>`:''}<button class="btn ghost icon danger" data-mdel="${i}" title="Remove member">${icon('trash')}</button></div>`
+          :`<div class="li"><div style="flex:1">${esc(m.email)}<span class="role-chip">${ROLE_LABEL[m.role]||m.role}</span></div></div>`).join('')}</div>
+        ${owner?`<div class="row"><button class="btn" id="rgAdd">${icon('plus')}Add member</button><button class="btn primary" id="rgSave">Save members</button></div>
+        <p class="hint">${Object.entries(ROLE_HINT).map(([k,h])=>`<b>${ROLE_LABEL[k]}</b>: ${esc(h)}.`).join(' ')} An Assignee sees tasks whose assignee contact has their email, so link them to a contact.</p>
+        <div class="li"><div style="flex:1"><b>Delete this register</b><div class="hint">Deletes all its tasks for every member. Make a backup first.</div></div><button class="btn danger" id="rgDel">${icon('trash')}Delete</button></div>`
+        :'<p class="hint">Only the Owner can change members. To leave this register, ask the Owner to remove you.</p>'}</div>`:''}</div>`;
+  };
+  const syncM=()=>box.querySelectorAll('[data-mi]').forEach(i=>{members[+i.dataset.mi][i.dataset.k]=i.dataset.k==='email'?i.value.trim().toLowerCase():i.value;});
+  draw();
+  box.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.mi!=null){syncM();if(e.target.dataset.k==='role')draw();}});
+  box.addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.open){const r=allRegs().find(x=>x.kind+':'+x.id===b.dataset.open);if(r){d._close();openRegister(r);toast('Opened “'+r.name+'”');}return;}
+    if(b.id==='rgResend'){try{await cloud.auth.sendVerification();toast('Verification link sent to '+cloud.email);}catch(er){toast(authMsg(er));}return;}
+    if(b.id==='rgVerified'){try{const u=await cloud.auth.refresh();cloud.user=u;if(u.emailVerified){watchRegisters();toast('Email verified. Shared registers will appear in the list.');}else toast('Not verified yet. Open the link in the email first.');}catch(er){toast(authMsg(er));}draw();return;}
+    if(b.id==='rgCreate'){
+      const name=box.querySelector('#rgName').value.trim();if(!name){box.querySelector('#rgName').focus();toast('Give the register a name');return;}
+      const id='r'+uidGen().slice(1);
+      const st=box.querySelector('#rgCopySet').checked?plain(settings):defaultSettings();
+      const copy=box.querySelector('#rgCopyT').value;
+      const src=copy==='none'?[]:tasks.filter(t=>!t.deleted&&(copy==='all'||stageOf(t)==='active'));
+      const data={name,owner:cloud.uid,ownerEmail:cloud.email,roles:{},memberEmails:[],settings:st,v:SCHEMA,createdAt:Date.now()};
+      b.disabled=true;
+      try{await cloud.fs.doc('registers/'+id).set(data);}catch(er){b.disabled=false;toast(er&&er.code==='permission-denied'?'Not allowed: publish the new Firestore rules first.':'Could not create the register.');return;}
+      src.forEach(t=>{const c=plain(t);c.history=(c.history||[]).concat([{at:new Date().toISOString(),ev:'imported',from:cur.name,by:who()}]).slice(-40);fbWrite(cloud.fs.doc('registers/'+id+'/tasks/'+t.id),'set',c);});
+      const r={kind:'shared',id,name,owner:cloud.uid,ownerEmail:cloud.email,role:'owner',data};
+      if(!cloud.owned.some(x=>x.id===id))cloud.owned.push(r);
+      d._close();openRegister(r);toast(`Created “${name}”${src.length?' with '+plural(src.length,'task'):''}. Add members in Registers & members.`);return;
+    }
+    if(b.id==='rgAdd'){syncM();members.push({email:'',role:'editor',contact:''});draw();const all=box.querySelectorAll('[data-k="email"]');if(all.length)all[all.length-1].focus();return;}
+    if(b.dataset.mdel!=null){syncM();members.splice(+b.dataset.mdel,1);draw();return;}
+    if(b.id==='rgSave'){
+      syncM();
+      const list=members.filter(m=>m.email);
+      const bad=list.find(m=>!validEmail(m.email));if(bad){toast('Not a valid email: '+bad.email);return;}
+      if(new Set(list.map(m=>m.email)).size!==list.length){toast('The same email is listed twice');return;}
+      if(list.some(m=>m.email===cloud.email)){toast('You are the Owner already; remove your own email from the members');return;}
+      const name=(box.querySelector('#rgRename')||{}).value;
+      // link Assignee members to contacts so they can see their tasks
+      let changedC=false;
+      for(const m of list){if(m.role!=='assignee')continue;
+        if(m.contact==='__new'){const nm=prompt('Name of the assignee contact for '+m.email+' (as used in the Assignee field):',m.email.split('@')[0]);if(!nm)continue;const c={id:uidGen(),name:nm.trim(),phone:'',email:m.email};settings.contacts.push(c);m.contact=c.id;changedC=true;}
+        else if(m.contact){const c=settings.contacts.find(x=>x.id===m.contact);if(c&&String(c.email||'').toLowerCase()!==m.email){c.email=m.email;changedC=true;}}}
+      const roles={};list.forEach(m=>roles[m.email]=m.role);
+      const upd={roles,memberEmails:Object.keys(roles)};const fields=['roles','memberEmails'];
+      if(changedC){clearTimeout(settingsTimer);settingsDirty=false;upd.settings=plain(settings);upd.v=SCHEMA;fields.push('settings','v');persistLocal();}
+      if(name&&name.trim()&&name.trim()!==cur.name){upd.name=name.trim();fields.push('name');cur.name=upd.name;}
+      fbWrite(cloud.ws,'merge',upd,fields);
+      cur.data=Object.assign({},cur.data,upd);
+      const n=syncAssigneeEmails();
+      members=null;draw();renderAll();toast('Members saved'+(n?` · ${plural(n,'task')} linked to assignee emails`:''));return;
+    }
+    if(b.id==='rgDel'){
+      if(!await confirmBox(`Delete “${cur.name}” and all ${plural(tasks.length,'task')} in it for every member? This cannot be undone.`,'Delete register',true))return;
+      tasks.forEach(t=>fbWrite(cloud.col.doc(t.id),'del'));
+      fbWrite(cloud.ws,'del');
+      cloud.owned=cloud.owned.filter(x=>x.id!==cur.id);
+      d._close();openRegister(cloud.personal);toast('Register deleted');
+    }
+  });
+}
+
+/* ================= Activity log (who did what, across all tasks) ================= */
+function openActivityDlg(){
+  const rows=[];tasks.forEach(t=>(t.history||[]).forEach(h=>rows.push({t,h})));
+  rows.sort((a,b)=>String(b.h.at).localeCompare(String(a.h.at)));
+  const people=[...new Set(rows.map(r=>r.h.by).filter(Boolean))].sort();
+  const d=openDlg({title:'Activity log',wide:true,body:`<div class="row"><input id="acQ" placeholder="Search task or action"><select class="sel" id="acBy"><option value="">Everyone</option>${people.map(p=>`<option>${esc(p)}</option>`).join('')}</select></div><div class="list" id="acList"></div><p class="hint">Each task keeps its last 40 events. Tap an entry to open the task.</p>`,footer:`<button class="btn" data-close>Close</button>`});
+  const draw=()=>{const q=d.querySelector('#acQ').value.toLowerCase().trim(),by=d.querySelector('#acBy').value;
+    const list=rows.filter(r=>(!by||r.h.by===by)&&(!q||((r.t.subj||'')+' '+historyText(r.h)).toLowerCase().includes(q))).slice(0,300);
+    d.querySelector('#acList').innerHTML=list.map((r,i)=>`<div class="li act-row" data-i="${rows.indexOf(r)}"><div style="flex:1;min-width:0"><b>${esc(r.t.subj||'(no subject)')}</b>${r.t.deleted?' <span class="tag">in Trash</span>':''}<div class="hint">${esc(historyText(r.h))}</div></div><span class="num hint">${esc(fmtStamp(r.h.at))}</span></div>`).join('')||'<p class="hint">No activity recorded yet.</p>';};
+  draw();d.querySelector('#acQ').oninput=draw;d.querySelector('#acBy').onchange=draw;
+  d.querySelector('#acList').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const x=rows[+r.dataset.i];d._close();openTaskDlg(x.t);});
+}
+
+/* ================= Voice: dictation into fields, and quick task by voice ================= */
+// Uses the browser's own speech recognition (Chrome, Edge, Safari; Android Chrome). Nothing is recorded or stored.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+function micBtn(id){return SR?`<button type="button" class="mic-btn" data-mic="${id}" title="Dictate">${icon('mic')}<span>Dictate</span></button>`:'';}
+function startDictation(onUpdate,onStop){
+  if(!SR){toast('Voice typing is not available in this browser. Use Chrome, Edge or Safari.');return null;}
+  let rec;try{rec=new SR();}catch(e){toast('Voice typing could not start');return null;}
+  rec.lang=settings.voiceLang||navigator.language||'en-US';rec.continuous=true;rec.interimResults=true;
+  let finalText='',active=true,stopped=false;
+  const done=()=>{if(stopped)return;stopped=true;onStop&&onStop(finalText);};
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const x=r[0].transcript.trim();if(x)finalText+=(finalText?' ':'')+x;}else interim+=r[0].transcript;}onUpdate(finalText,interim.trim());};
+  rec.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){active=false;toast('Microphone access was refused. Allow the microphone for this site in your browser settings.');}
+    else if(e.error==='network'){active=false;toast('Voice typing needs an internet connection in this browser.');}
+    else if(e.error==='language-not-supported'){active=false;toast('This browser cannot recognise '+rec.lang+'. Change the voice language in Setup.');}
+  };
+  rec.onend=()=>{if(active){try{rec.start();return;}catch(x){}}done();};
+  try{rec.start();}catch(e){toast('Could not start the microphone');return null;}
+  return {stop:()=>{active=false;try{rec.stop();}catch(x){done();}}};
+}
+// Mic buttons next to text fields: dictation is added to whatever is already typed
+function bindMics(root){
+  root.querySelectorAll('[data-mic]').forEach(b=>{
+    let ses=null;
+    b.onclick=e=>{e.preventDefault();
+      const el=root.querySelector('#'+b.dataset.mic);if(!el)return;
+      if(ses){ses.stop();return;}
+      const base=el.value,sep=base&&!/\s$/.test(base)?(el.tagName==='TEXTAREA'?'\n':' '):'';
+      b.classList.add('on');b.querySelector('span').textContent='Stop';
+      ses=startDictation((f,i)=>{el.value=base+((f||i)?sep:'')+[f,i].filter(Boolean).join(' ');},f=>{el.value=base+(f?sep+f:'');ses=null;b.classList.remove('on');b.querySelector('span').textContent='Dictate';el.dispatchEvent(new Event('input',{bubbles:true}));});
+      if(!ses){b.classList.remove('on');b.querySelector('span').textContent='Dictate';}
+    };
+  });
+}
+const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,a:1,an:1};
+const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const DOWS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+function ymdFrom(y,m,dd){const d=new Date(y,m,dd,12);return d.getMonth()===m?localYMD(d):'';}
+function futureDate(m,dd,y){const now=new Date();let yr=y||now.getFullYear();let s=ymdFrom(yr,m,dd);if(s&&!y&&dateMs(s)<todayMs())s=ymdFrom(yr+1,m,dd);return s;}
+// Turns spoken text into task fields: date, time, assignee, priority, category, subject and details
+function parseVoice(raw){
+  let t=' '+String(raw||'').replace(/\s+/g,' ').trim()+' ';
+  const out={subj:'',comments:'',targetDate:'',targetTime:'',assignee:'',priority:'',cat:''};
+  const cut=re=>{const m=re.exec(t);if(m)t=t.slice(0,m.index)+' '+t.slice(m.index+m[0].length);return m;};
+  const MON='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+  const monIdx=w=>MONTHS.findIndex(m=>m.startsWith(w.toLowerCase().slice(0,3)));
+  let m;
+  // time
+  if((m=cut(new RegExp('\\b(?:at|by|before|around)?\\s*(\\d{1,2})(?:[:.](\\d{2}))?\\s*(a\\.?\\s?m\\.?|p\\.?\\s?m\\.?|o\'?clock)(?=\\W)','i')))||(m=cut(/\b(?:at|by|before)\s+(\d{1,2})[:.](\d{2})\b/i))){
+    let h=+m[1];const mi=+(m[2]||0);const ap=(m[3]||'').toLowerCase().replace(/[\s.]/g,'');
+    if(ap.startsWith('p')&&h<12)h+=12;if(ap.startsWith('a')&&h===12)h=0;
+    if(h<24&&mi<60)out.targetTime=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+  }
+  // date
+  const pre='(?:\\b(?:due|by|on|before|for|deadline|target(?:\\s+date)?)\\s+)?';
+  if(cut(new RegExp(pre+'\\bday after tomorrow\\b','i')))out.targetDate=addDaysYMD(2);
+  else if(cut(new RegExp(pre+'\\btomorrow\\b','i')))out.targetDate=addDaysYMD(1);
+  else if(cut(new RegExp(pre+'\\b(?:today|tonight|this evening)\\b','i')))out.targetDate=addDaysYMD(0);
+  else if((m=cut(new RegExp(pre+'\\b(?:in|within|after)\\s+(\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an)\\s+(days?|weeks?|months?)\\b','i')))){
+    const n=isNaN(+m[1])?NUMW[m[1].toLowerCase()]:+m[1];const u=m[2].toLowerCase();
+    out.targetDate=u.startsWith('d')?addDaysYMD(n):u.startsWith('w')?addDaysYMD(7*n):plusMonths(n);}
+  else if(cut(new RegExp(pre+'\\bnext week\\b','i')))out.targetDate=addDaysYMD(7);
+  else if(cut(new RegExp(pre+'\\bnext month\\b','i')))out.targetDate=plusMonths(1);
+  else if((m=cut(new RegExp(pre+'\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+MON+'\\b(?:,?\\s+(\\d{4}))?','i'))))out.targetDate=futureDate(monIdx(m[2]),+m[1],m[3]?+m[3]:0);
+  else if((m=cut(new RegExp(pre+'\\b'+MON+'\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(\\d{4}))?','i'))))out.targetDate=futureDate(monIdx(m[1]),+m[2],m[3]?+m[3]:0);
+  else if((m=cut(new RegExp(pre+'\\b(?:next|this|coming)?\\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\\b','i'))))out.targetDate=nextWeekday(DOWS.indexOf(m[1].toLowerCase()));
+  else if((m=cut(new RegExp(pre+'\\b(\\d{1,2})[/.-](\\d{1,2})(?:[/.-](\\d{2,4}))?\\b','i')))){const y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):0;out.targetDate=futureDate(+m[2]-1,+m[1],y);}
+  // priority
+  const P=prioList();
+  const pm=/\bpriority\s+(?:is\s+)?([\w-]+)\b/i.exec(t),pw=pm&&P.find(p=>p.code.toLowerCase()===pm[1].toLowerCase()||String(p.label||'').toLowerCase()===pm[1].toLowerCase());
+  if(pw){out.priority=pw.code;cut(/\bpriority\s+(?:is\s+)?([\w-]+)\b/i);}
+  else if(cut(/\b(?:it'?s\s+)?(?:very\s+)?(?:urgent|important|high priority|top priority|asap)\b/i))out.priority=P[0].code;
+  else if(cut(/\b(?:low priority|routine|not urgent|whenever possible)\b/i))out.priority=P[P.length-1].code;
+  // category
+  if((m=/\b(?:category|under|in category)\s+([\w&-]+(?:\s+[\w&-]+)?)/i.exec(t))){const words=m[1].split(' ');for(let k=words.length;k>0;k--){const w=words.slice(0,k).join(' ').toLowerCase();const c=settings.categories.find(c=>c.toLowerCase()===w);if(c){out.cat=c;t=t.replace(new RegExp('\\b(?:category|under|in category)\\s+'+words.slice(0,k).join('\\s+'),'i'),' ');break;}}}
+  // assignee
+  const contacts=settings.contacts.filter(c=>c.name);
+  if((m=/\b(?:assign(?:ed)?\s+(?:it\s+|this\s+)?to|give\s+(?:it\s+|this\s+)?to|for|ask|tell)\s+([a-z][\w.'-]*(?:\s+[a-z][\w.'-]*){0,3})/i.exec(t))){
+    const words=m[1].split(' ');let found=null,k;
+    for(k=words.length;k>0&&!found;k--){const w=words.slice(0,k).join(' ').toLowerCase();found=contacts.find(c=>c.name.toLowerCase()===w)||(w.length>2?contacts.find(c=>c.name.toLowerCase().split(/\s+/).includes(w)):null);if(found)break;}
+    if(found){out.assignee=found.name;t=t.replace(new RegExp('\\b(?:assign(?:ed)?\\s+(?:it\\s+|this\\s+)?to|give\\s+(?:it\\s+|this\\s+)?to|for|ask|tell)\\s+'+words.slice(0,k).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+'),'i'),' ');}
+    else if(/^assign/i.test(m[0])){const two=words.slice(0,2);out.assignee=two.join(' ').replace(/\b\w/g,x=>x.toUpperCase());t=t.replace(new RegExp('\\bassign(?:ed)?\\s+(?:it\\s+|this\\s+)?to\\s+'+two.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+'),'i'),' ');}
+  }
+  if(!out.assignee){const c=contacts.slice().sort((a,b)=>b.name.length-a.name.length).find(c=>new RegExp('\\b'+c.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(t));if(c)out.assignee=c.name;}
+  // subject and details
+  t=t.replace(/\s+/g,' ').trim()
+    .replace(/^(?:please\s+)?(?:(?:add|create|make|new)\s+(?:a\s+)?(?:new\s+)?task\s*(?:to|for|:)?|task\s*:|remind me to|note\s*:)\s*/i,'')
+    .replace(/(?:\s+(?:and|by|on|at|due|before|for|with|to|deadline))+\s*$/i,'').replace(/^[,.;:\s-]+|[,;:\s-]+$/g,'');
+  let subj=t,det='';
+  const dm=/\s*\b(?:details?|notes?|description|comments?)\s*(?:are|is)?\s*[:,-]?\s+/i.exec(t);
+  if(dm&&dm.index>0){subj=t.slice(0,dm.index);det=t.slice(dm.index+dm[0].length);}
+  else{const sm=/[.!?]\s+/.exec(t);if(sm){subj=t.slice(0,sm.index);det=t.slice(sm.index+sm[0].length);}
+    else{const w=t.split(' ');if(w.length>14){subj=w.slice(0,10).join(' ');det=w.slice(10).join(' ');}}}
+  const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1):'';
+  out.subj=cap(subj.replace(/[.,;:\s]+$/,'').trim());out.comments=det.replace(/([.!?])\s+/g,'$1\n').split('\n').map(x=>cap(x.trim())).filter(Boolean).join('\n');
+  return out;
+}
+function openVoiceDlg(){
+  if(!can('edit')){toast('Your role in this register cannot add tasks');return;}
+  if(!SR){toast('Voice typing is not available in this browser. Use Chrome, Edge or Safari.');return;}
+  const d=openDlg({title:'Quick task by voice',body:`
+    <p class="hint">Tap the microphone and say the task, for example: “Prepare the monthly report for Ali by Friday 3 pm, urgent. Details: include the sales figures.”</p>
+    <button class="voice-big" id="vMic" title="Start or stop">${icon('mic')}</button>
+    <p class="hint" id="vState" style="text-align:center">Tap to start</p>
+    <div class="field"><label for="vText">What you said (you can correct it)</label><textarea id="vText" rows="4"></textarea></div>
+    <div class="vparse" id="vOut"></div>`,
+    footer:`<button class="btn left" id="vForm">${icon('edit')}Open in full form</button><button class="btn" data-close>Cancel</button><button class="btn primary" id="vAdd">${icon('plus')}Add task</button>`,
+    onClose:()=>{if(ses)ses.stop();}});
+  const mic=d.querySelector('#vMic'),ta=d.querySelector('#vText'),st=d.querySelector('#vState');
+  let ses=null,base='';
+  const show=()=>{const p=parseVoice(ta.value);d.querySelector('#vOut').innerHTML=[['Subject',p.subj],['Details',p.comments],['Target date',p.targetDate?fmtDate(p.targetDate)+(p.targetTime?', '+p.targetTime:''):(p.targetTime?'(time '+p.targetTime+' needs a date)':'')],['Assignee',p.assignee],['Priority',p.priority?prioLong(p.priority):''],['Category',p.cat]].map(([k,v])=>`<span>${k}</span><b>${esc(v||'—')}</b>`).join('');return p;};
+  const stop=()=>{if(ses)ses.stop();};
+  const start=()=>{base=ta.value;const sep=base&&!/\s$/.test(base)?' ':'';
+    ses=startDictation((f,i)=>{ta.value=base+((f||i)?sep:'')+[f,i].filter(Boolean).join(' ');show();},f=>{ta.value=base+(f?sep+f:'');ses=null;mic.classList.remove('on');st.textContent='Tap to speak again';show();});
+    if(ses){mic.classList.add('on');st.textContent='Listening… tap to stop';}};
+  mic.onclick=()=>ses?stop():start();
+  ta.oninput=show;show();
+  const preset=()=>{const p=show();const o={subj:p.subj,comments:p.comments,targetDate:p.targetDate,targetTime:p.targetDate?p.targetTime:''};if(p.assignee){o.assignee=p.assignee;o.assignedStatus='Assigned';}if(p.priority)o.priority=p.priority;if(p.cat)o.cat=p.cat;return o;};
+  d.querySelector('#vForm').onclick=()=>{stop();const o=preset();d._close();openTaskDlg(null,o);};
+  d.querySelector('#vAdd').onclick=()=>{stop();const o=preset();if(!o.subj){toast('Say or type the task first');return;}
+    const t=normTask(Object.assign({cat:ui.cat!=='ALL'?ui.cat:(settings.categories.includes(FALLBACK_CAT)?FALLBACK_CAT:settings.categories[0])},o));
+    placeSer(t,'active',null);t.createdAt=Date.now();logEv(t,'created',{newSer:serLabel(t),via:'voice'});tasks.push(t);saveTask(t);d._close();renderAll();
+    toast(`Task added as ${serLabel(t)}`,[{label:'Edit',fn:()=>openTaskDlg(t)}]);};
+  start();
+}
+function openGuide(){const w=window.open('guide.html','_blank');if(!w)location.href='guide.html';}
+function runMenu(act){
+  ({setup:()=>openSetupDlg(),registers:openRegistersDlg,activity:openActivityDlg,guide:openGuide,columns:openColumnsDlg,categories:openCategoriesDlg,contacts:openContactsDlg,templates:()=>openTemplatesDlg(null),renumber:renumberCurrent,exportfmt:()=>openExportFmtDlg(false),calendar:openCalendarDlg,sync:openSyncDlg,theme:toggleTheme})[act]();
 }
 
 /* ================= Wire up ================= */
@@ -2193,7 +2823,9 @@ function bindChrome(){
   window.addEventListener('resize',()=>{if(!menu.hidden)placeMenu();});
   window.addEventListener('scroll',()=>{if(!menu.hidden)placeMenu();},{passive:true});
   menu.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;menu.hidden=true;
-    ({columns:openColumnsDlg,categories:openCategoriesDlg,contacts:openContactsDlg,templates:()=>openTemplatesDlg(null),renumber:renumberCurrent,exportfmt:()=>openExportFmtDlg(false),calendar:openCalendarDlg,sync:openSyncDlg,theme:toggleTheme})[b.dataset.act]();});
+    runMenu(b.dataset.act);});
+  $('#regSel').onchange=e=>{const v=e.target.value;if(v==='__manage'){applyChrome();openRegistersDlg();return;}const r=allRegs().find(x=>x.kind+':'+x.id===v);if(r)openRegister(r);};
+  $('#btnVoice').onclick=openVoiceDlg;
   $('#btnAdd').onclick=()=>openTaskDlg(null);
   $('#btnImport').onclick=()=>$('#fileWord').click();
   $('#btnExport').onclick=()=>exportWord();
@@ -2217,7 +2849,7 @@ function bindChrome(){
   $('#bulkActs').addEventListener('click',e=>{const b=e.target.closest('[data-bulk]');if(!b||b.disabled)return;bulkAction(b.dataset.bulk,selectedVisible());});
   $('#bulkActs').addEventListener('change',e=>{if(e.target.id==='bulkMoveTo'&&e.target.value){const v=e.target.value;e.target.value='';moveSelectedTo(v);}});
   $('#empty').addEventListener('click',e=>{const b=e.target.closest('[data-empty]');if(!b)return;const a=b.dataset.empty;
-    if(a==='add')openTaskDlg(null);else if(a==='import')$('#fileWord').click();else if(a==='restore')restoreFromPicker();
+    if(a==='setup')openSetupDlg();else if(a==='add')openTaskDlg(null);else if(a==='import')$('#fileWord').click();else if(a==='restore')restoreFromPicker();
     else if(a==='sample'){const s=sampleTasks();s.forEach(saveTask);renderAll();toast('Example tasks added. Delete them when you are done.');}});
 }
 
@@ -2238,7 +2870,7 @@ function start(){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){requestRender();wakeDueTasks();}});
 }
 // test hook (read-only helpers, no effect on the app)
-window.__mts={get tasks(){return tasks;},get settings(){return settings;},stageOf,dueInfo,serLabel,buildMessage,applyMove,fillBlock,ui};
+window.__mts={get tasks(){return tasks;},get settings(){return settings;},get cloud(){return cloud;},stageOf,dueInfo,serLabel,buildMessage,buildSubject,applyMove,fillBlock,parseVoice,role,can,ui};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>

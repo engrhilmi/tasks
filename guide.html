@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User Guide · Master Task Suite</title><meta name="theme-color" content="#27594a"><link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f2f3ef;--surface:#fff;--ink:#18211d;--muted:#5b6660;--line:#dde1da;--accent:#27594a;--soft:#e3eee9}
+@media (prefers-color-scheme:dark){:root{--bg:#111513;--surface:#191e1b;--ink:#e4e9e5;--muted:#a0aaa4;--line:#2b332e;--accent:#74b89d;--soft:#1f3a30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center;position:sticky;top:0}
+.mark{width:34px;height:34px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:18px 18px 60px}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:20px;margin:34px 0 8px;padding-top:6px;border-top:1px solid var(--line)}h3{font-size:16px;margin:20px 0 6px}
+a{color:var(--accent)}.upd{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--surface);font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13.5px}.toc b{width:100%}
+</style></head><body><header><div class="mark" id="bdg">HQ</div><b id="bnm">Master Task Suite</b></header><main><h1 id="master-task-suite-user-guide">Master Task Suite — User Guide</h1>
+<p class="upd">Updated 7 Dec 2026 (Task Suite v11) · <a href="Job-Cards.pdf">Job cards (PDF)</a> · <a href="./">Back to the app</a></p><nav class="toc"><b>Contents</b><a href="#what-is-new-in-v11">What is new in v11</a><a href="#getting-started">Getting started</a><a href="#setup">Setup</a><a href="#shared-registers-and-roles">Shared registers and roles</a><a href="#working-with-tasks">Working with tasks</a><a href="#voice-entry">Voice entry</a><a href="#sending-whatsapp-and-email">Sending: WhatsApp and email</a><a href="#setting-up-automatic-email">Setting up automatic email</a><a href="#daily-reminder-emails">Daily reminder emails</a><a href="#installing-and-updating-the-site">Installing and updating the site</a><a href="#android-app">Android app</a><a href="#backup-and-restore">Backup and restore</a><a href="#limits">Limits</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<p>Master Task Suite is a task register that runs in any browser and on Android. It keeps your tasks in the cloud, lets several people share one register with different roles, and notifies assignees by WhatsApp or email. You can also add a task by speaking it.</p>
+<h2 id="what-is-new-in-v11">What is new in v11</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>One <strong>Setup</strong> screen for app name, badge, greeting, country code, priorities, statuses, categories, email and reminders. Nothing personal is built into the code any more.</td>
+</tr>
+<tr>
+<td>Shared registers</td>
+<td>Several people can work in one register as Owner, Editor, Assignee or Viewer. Each account also keeps its own private register.</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>An <strong>Email</strong> button beside WhatsApp, automatic sending through EmailJS or your Firebase mail server, and an email subject line in every message template.</td>
+</tr>
+<tr>
+<td>Daily reminders</td>
+<td>Optional reminder emails every morning, sent by your Firebase project even when nobody has the app open.</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td><strong>Voice</strong> button and <strong>Dictate</strong> buttons: speak a task and the app fills in date, time, assignee, priority and category.</td>
+</tr>
+<tr>
+<td>Activity log</td>
+<td>Every change records who made it. <strong>⋯ → Activity log</strong> lists them across all tasks.</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>The app can be published on Google Play as a wrapped web app.</td>
+</tr>
+<tr>
+<td>Serial numbers</td>
+<td>Typing a number that another task in the same register already uses is refused.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-started">Getting started</h2>
+<ol>
+<li>Open your site address in Chrome, Edge or Safari.</li>
+<li><strong>Sign in</strong>, or tap <strong>Create account</strong> and use your email and a password of at least 6 characters. A verification email is sent: open its link. You need a verified email only to join registers that other people share with you.</li>
+<li>You start in <strong>My register</strong>, your private register. Nobody else can see it.</li>
+<li>Open <strong>⋯ → Setup</strong> and set your app name, badge, categories, priorities and statuses before you add many tasks.</li>
+<li>Add tasks with <strong>Add task</strong>, <strong>Voice</strong>, <strong>Import Word</strong>, or <strong>Load 3 example tasks</strong> to try things out.</li>
+</ol>
+<p><strong>Use offline on this device</strong> on the sign-in screen keeps tasks in this browser only, with no cloud copy.</p>
+<h2 id="setup">Setup</h2>
+<p>Only the <strong>Owner</strong> of a register sees Setup. Each register has its own Setup, and everyone in a shared register sees the same names and lists.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What you set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>App name, badge (up to 4 letters), subtitle, default greeting used for <code>{name}</code>, country code for phone numbers, voice typing language, and the name shown for “Completed”</td>
+</tr>
+<tr>
+<td>Lists</td>
+<td>Categories (opens the Categories editor), priorities (code + meaning, top is highest), work statuses for active tasks (in order)</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>How emails are sent (button only, EmailJS or Firebase mail server), sender name, reply-to, a <strong>Send test</strong> button</td>
+</tr>
+<tr>
+<td>Reminders</td>
+<td>Daily reminder emails: on/off, hour, time zone, overdue, due today, due within N days, daily summary for you</td>
+</tr>
+<tr>
+<td>More settings</td>
+<td>Shortcuts to Columns, Assignee contacts, Message templates, Word export format, Registers &amp; members, Sync &amp; backup, this guide</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Renaming a priority code or a status</strong> updates every task that uses it, after you confirm. A removed priority or status stays on the tasks that already use it until you change them. The first status is given to new tasks. “Completed” is always the last status and moves a task to the Completed tab; you can rename how it is shown, not its meaning.</p>
+<h2 id="shared-registers-and-roles">Shared registers and roles</h2>
+<p>A <strong>shared register</strong> is a separate set of tasks with its own Setup, contacts and templates. Its creator is the Owner.</p>
+<h3 id="create-one">Create one</h3>
+<ol>
+<li><strong>⋯ → Registers &amp; members</strong> (or the register list in the header → <strong>Manage registers…</strong>).</li>
+<li>Under <strong>Create a shared register</strong>, type a name. Choose whether to copy Setup, contacts and templates, and which tasks to copy in.</li>
+<li>Tap <strong>Create and open</strong>.</li>
+</ol>
+<h3 id="add-members">Add members</h3>
+<ol>
+<li>In <strong>Registers &amp; members</strong>, with the shared register open, tap <strong>Add member</strong>.</li>
+<li>Type the person's email and choose a role.</li>
+<li>For an <strong>Assignee</strong>, pick <strong>Link to contact…</strong>: the contact whose name you use in the Assignee field. Choose <strong>+ New contact</strong> if there is none.</li>
+<li>Tap <strong>Save members</strong>.</li>
+<li>The person signs up on your site with <strong>that same email</strong>, opens the verification link, then taps <strong>I have verified</strong> in Registers &amp; members. The register appears in their list.</li>
+</ol>
+<h3 id="roles">Roles</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Sees</th>
+<th>Can do</th>
+<th>Cannot do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner</td>
+<td>Everything</td>
+<td>Everything: tasks, Setup, members, backups, delete forever, delete the register</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>All tasks</td>
+<td>Add, edit, move, snooze, archive, trash, import, renumber, send WhatsApp and email</td>
+<td>Setup, contacts, templates, members, backups, delete forever</td>
+</tr>
+<tr>
+<td>Assignee</td>
+<td>Only tasks whose assignee contact has their email</td>
+<td>Change status (including Completed) and remarks</td>
+<td>Add tasks, change any other field, send messages</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>All tasks</td>
+<td>Read, search, export to Word, calendar</td>
+<td>Any change</td>
+</tr>
+</tbody>
+</table>
+<p>Changes to roles reach the person's screen at once. A removed member is moved back to their own register.</p>
+<h3 id="switching-registers">Switching registers</h3>
+<p>Use the register list in the header. The app remembers the last register on each device.</p>
+<h3 id="delete-a-shared-register">Delete a shared register</h3>
+<p>Owner only: <strong>Registers &amp; members → Delete</strong>. All its tasks are deleted for every member. Make a backup first.</p>
+<h2 id="working-with-tasks">Working with tasks</h2>
+<ul>
+<li><strong>Tabs:</strong> Active, Completed, Snooze, Archive, All and Trash. Each register tab has its own serial numbers (Snooze shows S1, Archive A1).</li>
+<li><strong>Inline editing:</strong> click a cell to change it. Fields your role cannot change are greyed out.</li>
+<li><strong>Snooze:</strong> sets a task aside with an optional reason and wake-up date. On that date it returns to Active by itself.</li>
+<li><strong>Bulk actions:</strong> tick tasks, then use the buttons above the table. Only actions your role allows are shown.</li>
+<li><strong>Search, sort and group:</strong> the search box looks in subject, gist, assignee, remarks and serial. Sort and group choices are remembered on each device.</li>
+<li><strong>History:</strong> open a task to see its last 40 events, each with who did it.</li>
+<li><strong>Activity log:</strong> <strong>⋯ → Activity log</strong> lists recent events across all tasks; filter by person or search, and tap a line to open the task.</li>
+</ul>
+<h2 id="voice-entry">Voice entry</h2>
+<p>Voice uses the browser's own speech recognition in Chrome, Edge, Safari and the Android app. Nothing is recorded or stored by the app.</p>
+<ul>
+<li><strong>Voice</strong> button in the header: say the whole task. The app shows what it heard and what it picked out. Correct the text if needed, then <strong>Add task</strong> or <strong>Open in full form</strong>.</li>
+<li><strong>Dictate</strong> buttons beside Subject, Gist and Remarks in the task form add speech to that field.</li>
+</ul>
+<p>What it recognises in English speech:</p>
+<table>
+<thead>
+<tr>
+<th>You say</th>
+<th>It fills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>today, tomorrow, day after tomorrow, Friday, next Monday, in 3 days, next week, 15 December, 15/12</td>
+<td>Target date</td>
+</tr>
+<tr>
+<td>at 3 pm, at 10:30 am, 4 o'clock</td>
+<td>Target time</td>
+</tr>
+<tr>
+<td>urgent, important, ASAP / routine, low priority / priority Pending</td>
+<td>Priority (top, bottom, or by name)</td>
+</tr>
+<tr>
+<td>assign to Ali, for Sara, ask Office Assistant, or any contact name</td>
+<td>Assignee</td>
+</tr>
+<tr>
+<td>category Finance, under Projects</td>
+<td>Category</td>
+</tr>
+<tr>
+<td>“Details:” or a second sentence</td>
+<td>Gist / staff comments</td>
+</tr>
+</tbody>
+</table>
+<p>Choose the language under <strong>Setup → General → Voice typing language</strong>. In Urdu and other languages your words are typed as spoken; dates and names are picked out of English speech only. Voice typing needs an internet connection in Chrome.</p>
+<h2 id="sending-whatsapp-and-email">Sending: WhatsApp and email</h2>
+<ul>
+<li><strong>Row icons:</strong> the green WhatsApp icon opens the assignee's chat with the message ready. The envelope icon opens the email composer.</li>
+<li><strong>Composer:</strong> choose <strong>Send by</strong> WhatsApp or Email, the message type (assignment, follow-up, overdue, completion), and the recipient. Edit the text, then:</li>
+<li><strong>Open WhatsApp</strong> or <strong>Open email app</strong>: you press Send there.</li>
+<li><strong>Send now</strong>: sends the email at once, when automatic email is set up.</li>
+<li><strong>Bulk:</strong> tick tasks and tap <strong>WhatsApp</strong> or <strong>Email</strong>. Each person gets one message with only their own tasks. With automatic email set up, <strong>Send all emails now</strong> sends them in one go.</li>
+<li><strong>Send reminders</strong> on the red overdue banner prepares overdue reminders for everyone.</li>
+<li><strong>Templates:</strong> <strong>⋯ → Message templates</strong> sets the email subject, opening, the lines for each task and the closing, for each message type. A contact can have their own template.</li>
+<li><strong>Contacts:</strong> <strong>⋯ → Assignee contacts</strong> holds each person's name, WhatsApp number and email.</li>
+</ul>
+<h2 id="setting-up-automatic-email">Setting up automatic email</h2>
+<h3 id="option-1-emailjs-no-server-free-monthly-quota">Option 1: EmailJS (no server, free monthly quota)</h3>
+<ol>
+<li>Create an account at emailjs.com.</li>
+<li><strong>Email Services → Add service</strong>: connect the mailbox that will send (for example Gmail). Note the <strong>Service ID</strong>.</li>
+<li><strong>Email Templates → Create</strong>: set <em>To Email</em> to <code>{{to_email}}</code>, <em>Subject</em> to <code>{{subject}}</code>, <em>Content</em> to <code>{{message}}</code>, <em>Reply To</em> to <code>{{reply_to}}</code> and <em>From Name</em> to <code>{{from_name}}</code>. Save and note the <strong>Template ID</strong>.</li>
+<li><strong>Account → General</strong>: copy the <strong>Public Key</strong>.</li>
+<li>In the app: <strong>Setup → Email</strong>, choose <strong>Automatic, through EmailJS</strong>, paste the three values, <strong>Save setup</strong>, then <strong>Send test</strong>.</li>
+</ol>
+<p>The public key is visible in the page. Anyone who reads it could send email through your EmailJS account within its quota; in EmailJS <strong>Account → Security</strong> you can restrict sending to your site's address.</p>
+<h3 id="option-2-firebase-mail-server-blaze-plan">Option 2: Firebase mail server (Blaze plan)</h3>
+<ol>
+<li>Firebase console → upgrade the project to the <strong>Blaze</strong> plan (pay as you go; small use normally stays inside the free allowance, but a billing card is required).</li>
+<li><strong>Extensions → Trigger Email from Firestore → Install</strong>. Set the collection to <code>mail</code> and enter your SMTP settings (for Gmail: an app password).</li>
+<li>Firestore → create the document <code>config/mail</code> with a field <code>allowed</code> (array) listing the emails allowed to send, for example your own.</li>
+<li>In the app: <strong>Setup → Email</strong>, choose <strong>Automatic, through your Firebase mail server</strong>, then <strong>Send test</strong>.</li>
+</ol>
+<p>Only emails listed in <code>config/mail</code> can send, so strangers who sign up on your site cannot use your mail server.</p>
+<h2 id="daily-reminder-emails">Daily reminder emails</h2>
+<p>Reminders need Option 2 above plus the reminder function.</p>
+<ol>
+<li>Install Node.js and the Firebase command line: <code>npm install -g firebase-tools</code>, then <code>firebase login</code>.</li>
+<li>From the backup zip, open the folder <code>source/firebase</code> and run <code>firebase use --add</code> to pick your project.</li>
+<li>Run <code>cd functions &amp;&amp; npm install &amp;&amp; cd ..</code>, then <code>firebase deploy --only functions</code>.</li>
+<li>In the app, <strong>Setup → Reminders</strong>: turn them on, choose the hour and time zone, and what to include.</li>
+</ol>
+<p>Each assignee with an email gets one email listing their overdue and due tasks. The Owner can also get a daily summary. Reminders are sent once a day per register.</p>
+<h2 id="installing-and-updating-the-site">Installing and updating the site</h2>
+<h3 id="updating-your-own-site-from-v10">Updating your own site (from v10)</h3>
+<ol>
+<li><strong>Back up first:</strong> <strong>⋯ → Sync &amp; backup → Save as…</strong> (on a phone: <strong>Save backup</strong>).</li>
+<li>Upload every file in the website zip (<code>index.html</code>, <code>sw.js</code>, <code>guide.html</code>, <code>Job-Cards.pdf</code>) to your GitHub <code>tasks</code> repository, replacing the old ones. Leave <code>firebase-config.js</code>, <code>manifest.webmanifest</code> and <code>icons/</code> as they are.</li>
+<li>Firebase console → Firestore → <strong>Rules</strong>: paste <code>firestore.rules</code> and <strong>Publish</strong>. Shared registers do not work until you do.</li>
+<li>Reload the app on each device (Ctrl+F5 on a laptop; close and reopen on a phone).</li>
+</ol>
+<h3 id="a-new-copy-for-someone-else">A new copy for someone else</h3>
+<ol>
+<li>Create a Firebase project: add a <strong>Web app</strong>, turn on <strong>Authentication → Email/Password</strong>, and create a <strong>Firestore</strong> database.</li>
+<li>Publish <code>firestore.rules</code>.</li>
+<li>Put the website zip files and the files from <code>source/site-starter</code> in the backup zip together in one folder. Rename <code>firebase-config.example.js</code> to <code>firebase-config.js</code> and paste the project's settings into it.</li>
+<li>Host the folder on GitHub Pages, Firebase Hosting or any https host. Add the address under <strong>Authentication → Settings → Authorized domains</strong>.</li>
+<li>Open the site, create the first account and use <strong>Setup</strong>.</li>
+</ol>
+<p>To stop strangers creating accounts on a site, turn off sign-up: <strong>Authentication → Settings → User actions → Enable create (sign-up)</strong> off, then add accounts yourself in <strong>Authentication → Users</strong>.</p>
+<h2 id="android-app">Android app</h2>
+<p>The Android app is the same website wrapped for Google Play, so every website update appears in the app at once. Full steps are in <code>source/android/README.md</code> in the backup zip:</p>
+<ol>
+<li>Package the site at pwabuilder.com (<strong>Package for stores → Android</strong>).</li>
+<li>Put <code>assetlinks.json</code> at <code>https://your-domain/.well-known/assetlinks.json</code>. On a GitHub Pages project site this needs a separate <code>username.github.io</code> repository; Firebase Hosting is simpler.</li>
+<li>Upload the <code>.aab</code> file to Google Play Console (developer account with a one-time fee), internal testing first.</li>
+</ol>
+<h2 id="backup-and-restore">Backup and restore</h2>
+<p>Owner only. <strong>⋯ → Sync &amp; backup</strong>:</p>
+<ul>
+<li><strong>Save as…</strong> (on a phone <strong>Save backup</strong>) writes all tasks and Setup of the open register to a <code>.json</code> file. On Chrome or Edge on a computer you can choose a fixed backup folder and turn on a daily automatic backup.</li>
+<li><strong>Choose file…</strong> restores a backup by <strong>Merge</strong> (adds and updates) or <strong>Replace all</strong>.</li>
+<li><strong>Empty Trash</strong> deletes trashed tasks for good.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>WhatsApp is never sent automatically: the app opens the chat and you press Send.</li>
+<li>Daily reminders and the Firebase mail server need the Blaze plan. Copies without it still have the email button and EmailJS.</li>
+<li>An Assignee sees a task only when its assignee contact has their email. Fix the contact if someone says a task is missing.</li>
+<li>Voice typing is not available in Firefox. Dates and names are recognised in English only.</li>
+<li>Serial numbers given when an Assignee completes a task are checked only against the tasks that Assignee can see.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Message or problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“You do not have access to this register”</td>
+<td>Publish the v11 Firestore rules, or ask the Owner to check your email and role.</td>
+</tr>
+<tr>
+<td>A shared register does not appear</td>
+<td>Sign up with exactly the email the Owner added, open the verification link, then <strong>I have verified</strong>.</td>
+</tr>
+<tr>
+<td>“Sign-up is turned off on this site”</td>
+<td>Ask the site owner to create your account.</td>
+</tr>
+<tr>
+<td>Test email fails with EmailJS</td>
+<td>Check the three IDs, the template fields, and the allowed origins in EmailJS.</td>
+</tr>
+<tr>
+<td>Server email shows “not ready”</td>
+<td>Install the Trigger Email extension and list your email in <code>config/mail → allowed</code>.</td>
+</tr>
+<tr>
+<td>Microphone refused</td>
+<td>Allow the microphone for the site in the browser's site settings.</td>
+</tr>
+<tr>
+<td>“This web address is not authorised in Firebase”</td>
+<td>Add the address under Authentication → Settings → Authorized domains.</td>
+</tr>
+</tbody>
+</table></main>
+<script>try{var b=JSON.parse(localStorage.getItem('hilmi_brand')||'null');if(b){if(b.badge)document.getElementById('bdg').textContent=b.badge;if(b.name){document.getElementById('bnm').textContent=b.name;}}}catch(e){}</script>
+</body></html>
